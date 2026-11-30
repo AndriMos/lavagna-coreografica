@@ -46,11 +46,17 @@ details.more summary{cursor:pointer;font-weight:600;min-height:32px;display:flex
 .vbar i{display:block;height:100%;width:0;background:var(--accent)}
 .near{fill:none;stroke:#ff5a5a;stroke-width:5;stroke-dasharray:6 5}
 body:not(.easy) .ez{display:none!important}
-.easy:not(.dmode) #ecard{order:-3}.easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:-2}
+.easy:not(.dmode) .col>*{order:20}.easy:not(.dmode) #stg{order:1}.easy:not(.dmode) #bench{order:2}.easy:not(.dmode) #tcard{order:3}.easy:not(.dmode) #mkcard{order:4}.easy:not(.dmode) #mcard{order:5}
+.easy:not(.dmode) #ecard{order:1}.easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:2}
 @media (max-width:919px){.easy:not(.dmode) .main{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%}.easy:not(.dmode) .col{display:contents}
-  .easy:not(.dmode) .col>*{order:20}.easy:not(.dmode) #stg{order:1}.easy:not(.dmode) #bench{order:2}.easy:not(.dmode) #tcard{order:3}.easy:not(.dmode) #ecard{order:4}
-  .easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:5}.easy:not(.dmode) #mcard{order:6}.easy:not(.dmode) #mkcard{order:7}.easy:not(.dmode) .read{order:8}.easy:not(.dmode) #eguide{order:9}
+  .easy:not(.dmode) #ecard{order:4}.easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:5}.easy:not(.dmode) #mkcard{order:6}.easy:not(.dmode) #mcard{order:7}.easy:not(.dmode) .read{order:8}.easy:not(.dmode) #eguide{order:9}
   .easy:not(.dmode) #ccard{order:10}.easy:not(.dmode) #scard{order:11}.easy:not(.dmode) #vcard{order:12}}
+.mkbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-top:3px solid var(--accent);box-shadow:0 -8px 28px rgba(0,0,0,.2);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mkin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center}
+.mkbar .bigbtn{min-height:64px}
+body.marking{padding-bottom:210px}
+.marking .toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){.mkin{grid-template-columns:minmax(0,1fr)}.mkkey{display:none}.mkbar .mtit{font-size:14px}}
 .easy .xp{display:none!important}
 .mz{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto;align-self:center}
 .mz button{border:0;border-radius:0;min-height:36px;padding:4px 14px;font-weight:600}
@@ -290,6 +296,7 @@ details#libd summary{cursor:pointer;font-weight:600}
         </div>
         <p id="tmsg" class="warn" hidden></p>
         <div class="fstrip ez" id="fstrip"></div>
+        <div class="row ed ez"><button id="bmk2">♪ Metti le figure sulla musica</button></div>
         <div class="tl xp" id="tlw"><svg id="tls" role="img" aria-label="Barra dei conteggi a otto"></svg></div>
         <div class="tleg xp"><span>Numeri in alto = otto (gruppi da 8 tempi)</span><span>● formazione</span><span>▬ transizione: i ragazzi si spostano</span></div>
         <p id="fnote" class="fnote" hidden></p>
@@ -325,8 +332,11 @@ details#libd summary{cursor:pointer;font-weight:600}
 
       <section class="card ed ez" id="mkcard">
         <h2>Metti le figure sulla musica</h2>
-        <div id="mkidle" class="f" style="gap:8px"><p id="mkt" class="mtit"></p><button id="bmk" class="pri" style="align-self:flex-start">▶ Inizia</button></div>
-        <div id="mkrun" class="f" style="gap:8px" hidden><p id="mkst" class="mtit"></p><button id="bcambio" class="pri bigbtn">Via!</button><button id="bmkstop" style="align-self:flex-start">Ferma</button><p class="note">Sul computer puoi toccare anche la barra spaziatrice.</p></div>
+        <div id="mkidle" class="f" style="gap:10px"><p id="mkt" class="mtit"></p>
+          <label class="filebtn" id="mkload"><span>♪ Carica il brano</span><input type="file" id="mfile2" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac"></label>
+          <label class="f" id="mkfromw"><span class="lbl">Da dove ripartire</span><select id="mkfrom"></select></label>
+          <button id="bmk" class="pri" style="align-self:flex-start">▶ Inizia</button></div>
+        <div id="mkrun" class="mkbar" hidden><div class="mkin"><p id="mkst" class="mtit"></p><button id="bcambio" class="pri bigbtn">Via!</button><div class="row"><button id="bmkundo">↶ Annulla l'ultimo tocco</button><button id="bmkstop">Ferma</button><span class="note mkkey">Sul computer: barra spaziatrice</span></div></div></div>
       </section>
 
       <div class="read" aria-live="polite"><p id="rtxt"></p></div>
@@ -471,7 +481,7 @@ details#libd summary{cursor:pointer;font-weight:600}
   </div>
 </div>
 
-<p class="vfoot w">Lavagna coreografica · versione 6.0 · 30/11/2026</p>
+<p class="vfoot w">Lavagna coreografica · versione 6.1 · 30/11/2026</p>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="pscheda" aria-hidden="true"></div>
 
@@ -569,6 +579,7 @@ function migra(o){ // porta qualsiasi versione salvata al formato attuale (v1 de
     o.formazioni.forEach(function(F){var p=F.pos[d.id];if(!p)p=F.pos[d.id]={x:0,y:o.palco.d/2};if(p.f==null)p.f=0;if(!p.liv)p.liv="piedi";var hw=o.palco.w/2,n=o.palco.quinte,q=Math.min(n,Math.max(1,Math.ceil(Math.max(p.y,.001)/(o.palco.d/n))));p.fuori=Math.abs(p.x)>hw;p.via=p.fuori?(p.x>0?"dx":"sx")+q:null;if(p.curva===undefined)p.curva=null})});
   o.sezioni=(o.sezioni||[]).filter(function(s){return s&&s.da!=null}).map(function(s){return{nome:s.nome||"Sezione",da:+s.da}});normS(o);
   if(!o.id)o.id=o.esempio?"esempio":newId();
+  if(o.sullaMusica&&!o.formazioni.some(function(f){return f.mus}))o.formazioni.forEach(function(f,k){if(k)f.mus=true});
   o.v=2;return o}
 function load(){
   try{CO=migra(JSON.parse(localStorage.getItem("dz-coreo")))}catch(e){CO=null}
@@ -758,14 +769,14 @@ function benchR(){var e=$("bench");if(!e||!isEasy()||MODE!="edit")return;var b=s
   CO.ballerini.map(function(x){var g=grp(x.gruppo);return'<button class="chip'+(x.id==sel?" sel":"")+'" style="background:'+g.colore+';color:'+ink(g.colore)+';border-color:'+g.colore+'" onclick="benchPick(\''+x.id+'\')">'+esc(x.ini)+'</button>'}).join("")+'<button onclick="addB(CO.gruppi[0].id)">+ Ragazzo</button></div>'}
 function benchPick(id){sel=sel==id?null:id;refresh()}
 function shiftFrom(j,d){var F=FS();for(var k=j;k<F.length;k++)F[k].c=Math.round((F[k].c+d)*2)/2}
-function addFig(){pause(true);var F=FS(),i=fi();if(i<0)i=figAt(cur);snap();var A=F[i],nx=F[i+1],c=nx?nx.c:A.c+16;if(nx)shiftFrom(i+1,16);
+function addFig(){pause(true);var F=FS(),i=fi();if(i<0)i=figAt(cur);snap();var A=F[i],nx=F[i+1],c=nx?nx.c:A.c+16;if(nx){shiftFrom(i+1,16);unmark(i+1)}
   var nf={c:c,dur:Math.min(4,c-A.c),nota:"",pos:cl(A.pos)};CO.ballerini.forEach(function(b){if(nf.pos[b.id])nf.pos[b.id].curva=null});
   F.push(nf);F.sort(byC);cur=c;sel=null;CO.esempio=false;save();all();toast("Figura "+(F.indexOf(nf)+1)+": è una copia della precedente. Sposta solo i ragazzi che cambiano posto.")}
 function delFig(bt){var i=fi(),F=FS();if(i<=0)return;if(!bt.dataset.arm){bt.dataset.arm=1;bt.textContent="Confermi? Tocca di nuovo";setTimeout(function(){delete bt.dataset.arm;bt.textContent="Elimina figura"},3000);return}
-  delete bt.dataset.arm;bt.textContent="Elimina figura";snap();var gap=F[i+1]?F[i+1].c-F[i].c:0;F.splice(i,1);shiftFrom(i,-gap);cur=F[i-1].c;save();all()}
+  delete bt.dataset.arm;bt.textContent="Elimina figura";snap();var gap=F[i+1]?F[i+1].c-F[i].c:0;F.splice(i,1);shiftFrom(i,-gap);unmark(i);cur=F[i-1].c;save();all()}
 var GAPS=[[8,"Corta"],[16,"Media"],[32,"Lunga"]],MOVS=[[2,"Veloce"],[4,"Normale"],[8,"Lento"]];
 function secs(t){var v=t*60/CO.musica.bpm;return(Math.round(v*10)/10).toString().replace(".",",")+" s"}
-function setGap(i,g){var F=FS();if(!F[i+1])return;snap();shiftFrom(i+1,F[i].c+g-F[i+1].c);save();refresh()}
+function setGap(i,g){var F=FS();if(!F[i+1])return;snap();shiftFrom(i+1,F[i].c+g-F[i+1].c);unmark(i+1);save();refresh()}
 function setMov(i,d){var F=FS();if(i<=0)return;snap();F[i].dur=d;save();refresh()}
 function epanel(){if(!isEasy()||MODE!="edit")return;var i=fi(),F=FS(),n=F.length,a=document.activeElement;$("ebody").hidden=i<0;$("eadd").hidden=i<0;$("edel").hidden=i<=0;
   if(i<0){$("etit").textContent="Tocca una figura";return}
@@ -778,18 +789,34 @@ function epanel(){if(!isEasy()||MODE!="edit")return;var i=fi(),F=FS(),n=F.length
   $("ecpw").hidden=n<2;$("ecp").innerHTML='<option value="">Copia le posizioni da…</option>'+F.map(function(f,k){return k==i?"":'<option value="'+k+'">Figura '+(k+1)+(f.nota?" · "+esc(f.nota.slice(0,30)):"")+'</option>'}).join("")}
 function copyFig(k){var i=fi();if(i<0||isNaN(k))return;snap();var F=FS(),A=F[k],Z=F[i];CO.ballerini.forEach(function(b){var a=A.pos[b.id],z=Z.pos[b.id];if(!a||!z)return;z.x=a.x;z.y=a.y;z.f=a.f;z.liv=a.liv;z.curva=null;setVia(z)});save();refresh();toast("Posizioni copiate dalla "+FW()+" "+(k+1)+".")}
 /* metti le figure sulla musica: si tocca quando i ragazzi devono partire */
-function mkpanel(){if(!$("mkcard"))return;var F=FS(),on=!!(playing&&playing.mark&&MK);$("mkidle").hidden=on;$("mkrun").hidden=!on;
-  if(!on){$("mkt").innerHTML=!MUS?"Prima carica il brano qui sopra, nel riquadro <b>Musica</b>.":F.length<2?"Prima disegna almeno 2 figure.":"Hai <b>"+F.length+" figure</b>. Premi <b>Inizia</b>: il brano parte dall'inizio. Ogni volta che i ragazzi devono <b>partire</b> verso la figura successiva, tocca il pulsante grande."+(CO.sullaMusica?" Le figure sono già sulla musica: puoi rifarlo quando vuoi.":"");$("bmk").disabled=!MUS||F.length<2;return}
-  var k=MK.k;$("bcambio").textContent=k<F.length?"Via verso la figura "+(k+1)+"!":"Fatto ✓";$("bcambio").disabled=k>=F.length;
-  $("mkst").innerHTML=k<F.length?"Sul palco: <b>figura "+k+"</b>. Tocca quando devono partire verso la "+(k+1)+".":"<b>Tutte le figure sono sulla musica.</b> Ascolta il risultato e premi Ferma quando vuoi."}
-function markStart(){if(!MUS||!MUS.dur){toast("Prima carica il brano nel riquadro Musica.");return}if(FS().length<2){toast("Disegna almeno 2 figure prima di metterle sulla musica.");return}
-  pause(true);ac();MK={k:1,undo:false};sel=null;cur=0;playing={s:0,p:nowP(),rate:1,c0:-1e9,prev:-1e9,next:1e12,aud:true,stopAt:null,mark:true,nomet:true};plStart(0,1);
-  $("bpl").textContent="❚❚ Pausa";refresh();requestAnimationFrame(tick);if(window.innerWidth<920)$("mkcard").scrollIntoView({behavior:"smooth",block:"center"})}
-function markTap(){if(!playing||!playing.mark||!MK)return;var F=FS(),k=MK.k;if(k>=F.length)return;if(!MK.undo){snap();MK.undo=true}
-  var ct=Math.round(cOf(songNow())*2)/2,du=F[k].dur||4,nc=Math.max(F[k-1].c+.5,ct+du);shiftFrom(k,nc-F[k].c);MK.k++;CO.sullaMusica=true;save();fstripR();mkpanel();
+function unmark(j){FS().forEach(function(f,k){if(k>=j)f.mus=false})}
+function firstFree(){var F=FS();for(var k=1;k<F.length;k++)if(!F[k].mus)return k;return F.length}
+function mkpanel(){if(!$("mkcard"))return;var F=FS(),n=F.length,on=!!(playing&&playing.mark&&MK),ff=firstFree(),done=0;F.forEach(function(f,k){if(k&&f.mus)done++});
+  $("mkrun").hidden=!on;$("mkload").hidden=!!MUS;
+  var fv=$("mkfrom").value,o=(ff<n?'<option value="">Dalla prima figura libera: figura '+(ff+1)+'</option>':'<option value="">Scegli da quale figura rifare…</option>');
+  for(var k=1;k<n;k++)o+='<option value="'+k+'">'+(F[k].mus?"Rifai dalla figura ":"Dalla figura ")+(k+1)+(F[k].mus?"":" (libera)")+'</option>';
+  $("mkfrom").innerHTML=o;if([].some.call($("mkfrom").options,function(x){return x.value==fv}))$("mkfrom").value=fv;$("mkfromw").hidden=!done||!MUS||n<2;
+  var k0=$("mkfrom").value?+$("mkfrom").value:ff;
+  $("mkt").innerHTML=!MUS?"Carica il brano: lo ascolti mentre tocchi il pulsante grande.":n<2?"Prima disegna almeno 2 figure.":
+    !done?"Hai <b>"+n+" figure</b>. Premi <b>Inizia</b>: il brano parte dall'inizio e in basso compare un pulsante grande. Toccalo ogni volta che i ragazzi devono <b>partire</b> verso la figura successiva.":
+    ff>=n?"<b>Tutte le "+n+" figure sono sulla musica.</b> Per correggere, scegli da quale figura rifare.":
+    "Le figure <b>1–"+ff+"</b> sono già sulla musica. Si riparte dalla <b>figura "+(ff+1)+"</b>, poco prima del punto "+mm(Math.max(0,secOf(F[ff-1].c)))+" del brano.";
+  $("bmk").textContent=k0>=n?"▶ Inizia":done&&k0>1?"▶ Riparti dalla figura "+(k0+1):"▶ Inizia dall'inizio";
+  $("bmk").disabled=on||!MUS||n<2||k0>=n;$("bmk2").disabled=on;
+  if(!on)return;var K=MK.k;$("bcambio").textContent=K<n?"Via verso la figura "+(K+1)+"!":"Fatto ✓";$("bcambio").disabled=K>=n;$("bmkundo").disabled=!MK.hist.length;
+  $("mkst").innerHTML=K<n?"Sul palco: <b>figura "+K+"</b> di "+n+". Tocca quando partono verso la "+(K+1)+".":"<b>Tutte le figure sono sulla musica.</b> Ascolta il risultato e premi Ferma quando vuoi."}
+function markStart(){var F=FS(),n=F.length;if(!MUS||!MUS.dur){toast("Prima carica il brano.");$("mkcard").scrollIntoView({behavior:"smooth",block:"center"});return}if(n<2){toast("Disegna almeno 2 figure prima di metterle sulla musica.");return}
+  var k=$("mkfrom").value?+$("mkfrom").value:firstFree();if(k>=n){toast("Tutte le figure sono già sulla musica: scegli da quale figura rifare.");$("mkcard").scrollIntoView({behavior:"smooth",block:"center"});return}
+  pause(true);snap();unmark(k);$("mkfrom").value="";var s0=k>1?Math.max(0,secOf(F[k-1].c)-3):0;if(s0>=MUS.dur-1)s0=0;
+  ac();MK={k:k,hist:[]};sel=null;cur=Math.max(0,cOf(s0));playing={s:s0,p:nowP(),rate:1,c0:-1e9,prev:-1e9,next:1e12,aud:true,stopAt:null,mark:true,nomet:true};plStart(s0,1);
+  document.body.classList.add("marking");$("bpl").textContent="❚❚ Pausa";save();refresh();requestAnimationFrame(tick);$("stg").scrollIntoView({behavior:"smooth",block:"start"})}
+function markTap(){if(!playing||!playing.mark||!MK)return;var F=FS(),k=MK.k;if(k>=F.length)return;
+  MK.hist.push({k:k,cs:F.map(function(f){return f.c}),mu:F.map(function(f){return!!f.mus})});
+  var ct=Math.round(cOf(songNow())*2)/2,du=F[k].dur||4,nc=Math.max(F[k-1].c+.5,ct+du);shiftFrom(k,nc-F[k].c);F[k].mus=true;MK.k++;CO.sullaMusica=true;save();fstripR();mkpanel();
   var b=$("bcambio");b.classList.add("on");setTimeout(function(){b.classList.remove("on")},120);if(MK.k>=F.length)toast("Fatto! Tutte le figure sono sulla musica.")}
+function markUndo(){if(!MK||!MK.hist.length)return;var h=MK.hist.pop(),F=FS();F.forEach(function(f,j){f.c=h.cs[j];f.mus=h.mu[j]});MK.k=h.k;save();fstripR();mkpanel();toast("Tocco annullato: tocca di nuovo per la figura "+(h.k+1)+".")}
 function markTick(p,s,c){var F=FS(),k=MK?MK.k:F.length,hold=k<F.length?F[k].c-Math.min(F[k].dur,F[k].c-F[k-1].c):1e9;
-  cur=Math.max(0,Math.min(c,hold));renderFg();ph();if(!MUS||s>=MUS.dur){var all1=MK&&MK.k>=F.length,n=MK?MK.k:0;pause();toast(all1?"Brano finito. Premi ▶ Play per rivedere la coreografia con la musica.":"Il brano è finito: hai messo sulla musica "+n+" figure su "+F.length+". Puoi ripetere quando vuoi.");return}
+  cur=Math.max(0,Math.min(c,hold));renderFg();ph();if(!MUS||s>=MUS.dur){var ff=firstFree();pause();toast(ff>=F.length?"Brano finito. Premi ▶ Play per rivedere la coreografia con la musica.":"Il brano è finito: sono sulla musica le figure 1–"+ff+" su "+F.length+". Premi di nuovo Inizia per continuare dalla figura "+(ff+1)+".");return}
   requestAnimationFrame(tick)}
 (function(){var h="";for(var n=1;n<=12;n++)h+='<button data-n="'+n+'">'+n+'</button>';$("wnum").innerHTML=h;
   function sig(){$("wnum").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",+b.dataset.n==WN)});var L="ABCDEFGHILMNOPQRSTUVZ",o="";for(var i=0;i<WN;i++){var v=$("wi"+i)?$("wi"+i).value:"";o+='<input id="wi'+i+'" type="text" maxlength="3" autocomplete="off" placeholder="'+L[i]+'" value="'+esc(v)+'" aria-label="Sigla del ragazzo '+(i+1)+'">'}$("wsig").innerHTML=o}
@@ -804,7 +831,8 @@ $("eadd").addEventListener("click",addFig);$("edel").addEventListener("click",fu
 $("enote").addEventListener("focus",snap);$("enote").addEventListener("input",function(){var f=edF();if(!f)return;f.nota=this.value;save();ph()});
 $("edsp").addEventListener("change",function(){if(this.value)dispose(this.value);this.value=""});
 $("ecp").addEventListener("change",function(){if(this.value!=="")copyFig(+this.value);this.value=""});
-$("bmk").addEventListener("click",markStart);$("bmkstop").addEventListener("click",function(){pause()});
+$("bmk").addEventListener("click",markStart);$("bmk2").addEventListener("click",markStart);$("bmkundo").addEventListener("click",markUndo);$("mkfrom").addEventListener("change",mkpanel);
+$("mfile2").addEventListener("change",function(){var f=this.files&&this.files[0];if(f){mnote("");loadMusic(f,f.name.replace(/\.[^.]+$/,""),true)}this.value=""});$("bmkstop").addEventListener("click",function(){pause()});
 $("bcambio").addEventListener("pointerdown",function(e){e.preventDefault();markTap()});$("bcambio").addEventListener("click",function(e){if(e.detail===0)markTap()});
 
 function startMusic(){if(CO.esempio)loadExampleMusic();else restoreMine()}
@@ -1044,7 +1072,7 @@ function play(){if(VREC)return;if(playing)return pause();var F=FS();
   $("bpl").textContent="❚❚ Pausa";renderFg();requestAnimationFrame(tick);
   if(PR.met&&!MUS)setTimeout(function(){if(playing&&(!AC||AC.state!="running"))tmsg("L'animazione va, ma il metronomo non si sente. Se sei su iPhone controlla che il tasto laterale del silenzioso sia spento e alza il volume.")},900)}
 function pause(silent){var p=playing;if(!p)return;var c=cOf(songNow());playing=null;plStop();$("ci").hidden=true;$("bpl").textContent="▶ Play";
-  if(p.mark){MK=null;cur=0;mkpanel();if(!silent)refresh();return}
+  if(p.mark){MK=null;cur=0;document.body.classList.remove("marking");mkpanel();if(!silent)refresh();return}
   if(c<p.c0)c=p.c0;cur=p.stopAt!=null?p.stopAt:clamp(Math.round(c*2)/2,0,Math.max(endC(),0));FS().forEach(function(f){if(Math.abs(f.c-cur)<=.25)cur=f.c});if(isEasy()&&MODE=="edit")cur=FS()[figAt(cur)].c;if(!silent)refresh()}
 function tick(){var p=playing;if(!p)return;var s=songNow();
   if(MUS&&MUS.dur){if(!p.aud&&s>=0&&s<MUS.dur){p.aud=true;plStart(s,p.rate)}
