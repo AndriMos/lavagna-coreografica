@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
-<style>
+<style id="appcss">
 /* Layout: su telefono una colonna (viste, palco, barra dei conteggi, pannelli); da 920px palco e conteggi a sinistra, pannelli a destra. */
 :root{
   --bg:#f2efed; --surface:#fffcfa; --ink:#201c23; --mut:#6c6470; --line:#dcd5d2;
@@ -36,6 +36,41 @@ header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h1{font:700 26px/1.1 var(--f-display);letter-spacing:.01em;margin:0;text-transform:uppercase}
 h2{font:700 17px/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin:0}
 .tag{font:600 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vtest{font:700 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;background:var(--spike);color:#1b1a1d;border-radius:6px;padding:2px 8px}
+.htit{flex-basis:100%;color:var(--mut);font-size:15px;margin-top:-4px}
+details.more{flex-basis:100%}
+details.more summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px}
+#vcan{width:100%;height:auto;border-radius:8px;background:#141217}
+.vbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:var(--accent)}
+.near{fill:none;stroke:#ff5a5a;stroke-width:5;stroke-dasharray:6 5}
+body:not(.easy) .ez{display:none!important}
+.easy:not(.dmode) #ecard{order:-3}.easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:-2}
+@media (max-width:919px){.easy:not(.dmode) .main{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%}.easy:not(.dmode) .col{display:contents}
+  .easy:not(.dmode) .col>*{order:20}.easy:not(.dmode) #stg{order:1}.easy:not(.dmode) #bench{order:2}.easy:not(.dmode) #tcard{order:3}.easy:not(.dmode) #ecard{order:4}
+  .easy:not(.dmode) #nosel,.easy:not(.dmode) #selp{order:5}.easy:not(.dmode) #mcard{order:6}.easy:not(.dmode) #mkcard{order:7}.easy:not(.dmode) .read{order:8}.easy:not(.dmode) #eguide{order:9}
+  .easy:not(.dmode) #ccard{order:10}.easy:not(.dmode) #scard{order:11}.easy:not(.dmode) #vcard{order:12}}
+.easy .xp{display:none!important}
+.mz{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto;align-self:center}
+.mz button{border:0;border-radius:0;min-height:36px;padding:4px 14px;font-weight:600}
+.mz button.on{background:var(--accent);color:var(--accent-ink)}
+.fstrip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.fig{flex:0 0 auto;min-width:66px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 10px;font:700 24px/1 var(--f-display)}
+.fig small{font:600 11px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.fig.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fig.add{font:600 14px/1.15 var(--f-body);border-style:dashed}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 button{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+.seg3 button small{font-weight:400;font-size:12px;opacity:.85}
+.bigbtn{min-height:76px;width:100%;font:700 26px/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.nums button{min-width:52px;min-height:52px;font:700 22px var(--f-display)}
+.wsig{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.wsig input{text-align:center;text-transform:uppercase;font:700 20px var(--f-display);letter-spacing:.04em}
+.bench .chips button{min-height:48px}
+#wiz{max-width:760px}
+.vfoot{color:var(--mut);font-size:12px;margin:4px 0 0;text-align:center}
 .lbl{font:600 12px var(--f-display);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
 .main{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 @media (min-width:920px){.main{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}}
@@ -209,7 +244,7 @@ details#libd summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <div class="w">
-  <header><h1>Lavagna coreografica</h1><span class="tag ed">Tappa 5 · condivisione</span><span class="tag dv">Il mio percorso</span></header>
+  <header><h1>Lavagna coreografica</h1><span class="tag ed">Versione 6 · modalità facile</span><span class="tag dv">Il mio percorso</span><span id="vtest" class="vtest" hidden>Versione di prova</span><div class="mz ed" role="group" aria-label="Modalità"><button id="mz-e" title="Lavori a figure, senza conteggi">Facile</button><button id="mz-x" title="Conteggi a otto, sezioni, attacco">Esperta</button></div><span id="htit" class="htit"></span></header>
 
   <div class="views" role="tablist" aria-label="Vista del palco">
     <button id="v-pub" data-v="pub" role="tab">Pubblico</button>
@@ -219,19 +254,29 @@ details#libd summary{cursor:pointer;font-weight:600}
   <p id="vdesc"></p>
 
   <div id="ban" class="banner ed" hidden>
-    <span>Questa è una <b>coreografia di esempio</b>: premi <b>▶ Play</b> per vederla. Poi svuota e monta la tua.</span>
-    <div class="row"><button id="bback" class="pri" hidden>Torna alla mia coreografia</button><button id="bsv">Svuota e comincia</button></div>
+    <span>Questa è una <b>coreografia di esempio</b>: premi <b>▶ Play</b> per vederla. Quando vuoi, crea la tua.</span>
+    <div class="row"><button id="bback" class="pri" hidden>Torna alla mia coreografia</button><button id="bmine" class="pri ez">Crea la mia coreografia</button><button id="bsv" class="xp">Svuota e comincia</button></div>
   </div>
   <div id="dbar" class="banner dv"><span id="dbart">Apro la coreografia…</span><div class="row"><button id="dcopy" hidden>Sono un insegnante: modifica una copia</button><button id="dexit" class="pri" hidden>Torna all'editor</button></div></div>
   <section class="card dv" id="dwho"></section>
 
+  <section class="card ed ez" id="wiz" hidden>
+    <h2>Iniziamo: quanti ragazzi ballano?</h2>
+    <div class="nums" id="wnum"></div>
+    <div class="f"><span class="lbl">Le loro sigle, come sul quaderno (puoi lasciarle vuote e cambiarle dopo)</span><div class="wsig" id="wsig"></div></div>
+    <label class="f"><span class="lbl">Nome del balletto (facoltativo)</span><input id="wtit" type="text" maxlength="60" autocomplete="off" placeholder="es. Saggio 2ªB · Mamma Mia"></label>
+    <button class="pri bigbtn" id="wgo">Mettili sul palco</button>
+  </section>
+
   <div class="main">
     <div class="col">
-      <div class="stage">
+      <div class="stage" id="stg">
         <svg id="pal" role="img" aria-label="Pianta del palcoscenico con i ballerini"><g id="bgL"></g><g id="fgL"></g></svg>
         <div id="ci" class="ci" hidden></div>
         <div class="legend" id="leg"></div>
       </div>
+
+      <div class="card bench ed ez" id="bench"></div>
 
       <section class="card" id="tcard" aria-label="Conteggi">
         <div class="trow">
@@ -244,15 +289,17 @@ details#libd summary{cursor:pointer;font-weight:600}
           <div class="clockw"><div id="clk" class="clock">Otto 1 · tempo 1</div><div id="csec" class="lbl"></div></div>
         </div>
         <p id="tmsg" class="warn" hidden></p>
-        <div class="tl" id="tlw"><svg id="tls" role="img" aria-label="Barra dei conteggi a otto"></svg></div>
-        <div class="tleg"><span>Numeri in alto = otto (gruppi da 8 tempi)</span><span>● formazione</span><span>▬ transizione: i ragazzi si spostano</span></div>
+        <div class="fstrip ez" id="fstrip"></div>
+        <div class="tl xp" id="tlw"><svg id="tls" role="img" aria-label="Barra dei conteggi a otto"></svg></div>
+        <div class="tleg xp"><span>Numeri in alto = otto (gruppi da 8 tempi)</span><span>● formazione</span><span>▬ transizione: i ragazzi si spostano</span></div>
         <p id="fnote" class="fnote" hidden></p>
         <div class="row opts">
           <label class="f mini2"><span class="lbl">Velocità</span><select id="ispd"><option value="0.5">Metà (50%)</option><option value="0.75">Lenta (75%)</option><option value="1">Normale</option></select></label>
-          <label class="chk2"><input type="checkbox" id="omet"> Metronomo</label>
-          <label class="chk2"><input type="checkbox" id="ocin"> Conta 5-6-7-8</label>
-          <label class="chk2"><input type="checkbox" id="opth"> Percorsi</label>
-          <label class="chk2"><input type="checkbox" id="ostp"> Fermati a ogni formazione</label>
+          <details class="more" id="more"><summary>Altre opzioni</summary><div class="row">
+            <label class="chk2"><input type="checkbox" id="omet"> Metronomo</label>
+            <label class="chk2"><input type="checkbox" id="ocin"> Conta 5-6-7-8</label>
+            <label class="chk2"><input type="checkbox" id="opth"> Percorsi</label>
+            <label class="chk2"><input type="checkbox" id="ostp"> Fermati a ogni formazione</label></div></details>
         </div>
         <div id="exrow" class="row ed" hidden><span class="note">Vuoi vedere un esempio completo? La tua coreografia resta salvata.</span><button id="bex">Apri la coreografia di esempio</button></div>
       </section>
@@ -261,24 +308,39 @@ details#libd summary{cursor:pointer;font-weight:600}
         <div class="row sb"><h2>Musica</h2><button id="mrem" class="ed" hidden>Togli il brano</button></div>
         <p id="mtit" class="mtit"></p>
         <label class="filebtn"><span id="mlbl">♪ Carica il brano</span><input type="file" id="mfile" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac"></label>
-        <div class="mgrid ed">
+        <div class="mgrid ed xp">
           <label class="f"><span class="lbl">BPM (battiti al minuto)</span><input id="ibpm" type="number" min="40" max="220" step="0.5"></label>
           <div class="f"><span class="lbl">Non li sai? Tocca a ritmo</span><button id="btap" class="tap">Batti il tempo</button></div>
         </div>
-        <div class="f ed"><span class="lbl">Attacco · il punto del brano dove cade l'otto 1, tempo 1</span>
+        <div class="f ed xp"><span class="lbl">Attacco · il punto del brano dove cade l'otto 1, tempo 1</span>
           <div class="row offrow"><button data-off="-b">− 1 tempo</button><button data-off="-0.05">− 0,05 s</button><input id="moff" type="number" step="0.01" min="0" aria-label="Attacco in secondi"><span class="note">secondi</span><button data-off="0.05">+ 0,05 s</button><button data-off="b">+ 1 tempo</button></div>
           <button id="bmark" style="align-self:flex-start">Segna l'attacco ora</button></div>
         <p id="mnote" class="warn" hidden></p>
-        <details class="mhow ed"><summary>Come si mette a tempo, in 3 passi</summary><ol>
+        <details class="mhow ed xp"><summary>Come si mette a tempo, in 3 passi</summary><ol>
           <li>Carica il brano e premi <b>▶ Play</b>.</li>
           <li>Mentre ascolti, tocca <b>Batti il tempo</b> a ogni battito per almeno 8 volte (sul computer anche con il tasto <b>T</b>): i BPM si calcolano da soli.</li>
           <li>Torna all'inizio con <b>⏮</b>, premi <b>▶ Play</b> e tocca <b>Segna l'attacco ora</b> proprio quando i ragazzi partono con il loro «1». Poi rifinisci con i pulsanti ±, guardando se i numeri degli otto cadono sui picchi dell'onda.</li></ol></details>
         <p class="note">Il brano resta su questo dispositivo: non finisce mai nel link né nei file che condividi. Ogni ragazzo caricherà il suo.</p>
       </section>
 
+      <section class="card ed ez" id="mkcard">
+        <h2>Metti le figure sulla musica</h2>
+        <div id="mkidle" class="f" style="gap:8px"><p id="mkt" class="mtit"></p><button id="bmk" class="pri" style="align-self:flex-start">▶ Inizia</button></div>
+        <div id="mkrun" class="f" style="gap:8px" hidden><p id="mkst" class="mtit"></p><button id="bcambio" class="pri bigbtn">Via!</button><button id="bmkstop" style="align-self:flex-start">Ferma</button><p class="note">Sul computer puoi toccare anche la barra spaziatrice.</p></div>
+      </section>
+
       <div class="read" aria-live="polite"><p id="rtxt"></p></div>
 
-      <details class="card guide ed" id="guide">
+      <details class="card guide ed ez" id="eguide" open>
+        <summary>Come si monta, in 4 passi</summary>
+        <ol>
+          <li><b>I ragazzi.</b> Tocca una sigla nella fila sotto il palco, poi tocca il punto del palco dove deve stare. Puoi anche trascinare le pedine.</li>
+          <li><b>Le figure.</b> Ogni figura è uno schema, come sul quaderno. <b>+ Nuova figura</b> copia quella di prima: sposti solo chi cambia posto.</li>
+          <li><b>La musica.</b> Carica il brano e usa <b>Metti le figure sulla musica</b>: ascolti e tocchi un pulsante quando i ragazzi devono partire.</li>
+          <li><b>I ragazzi a casa.</b> Copia il link, crea il video o stampa le schede.</li>
+        </ol>
+      </details>
+      <details class="card guide ed xp" id="guide">
         <summary>Come si monta una coreografia</summary>
         <ol>
           <li><b>Partenza.</b> Sulla formazione 1 sistema i ragazzi dove stanno all'inizio, anche in quinta.</li>
@@ -298,7 +360,7 @@ details#libd summary{cursor:pointer;font-weight:600}
       <section class="card ed" id="ccard">
         <div class="row sb"><h2>Coreografia</h2><button id="bnew">+ Nuova</button></div>
         <label class="f"><span class="lbl">Titolo</span><input id="ctit" type="text" maxlength="60" autocomplete="off" placeholder="es. Saggio 2027 · 2ªB · Mamma Mia"></label>
-        <div class="row"><button id="bsave" class="pri">Salva su file</button><label class="filebtn alt"><span>Apri file</span><input type="file" id="ofile" accept=".json,application/json"></label><button id="bdup">Duplica</button></div>
+        <div class="row"><button id="bsave" class="pri">Salva su file</button><button id="bprc">Stampa la coreografia</button><label class="filebtn alt"><span>Apri file</span><input type="file" id="ofile" accept=".json,application/json"></label><button id="bdup">Duplica</button></div>
         <p id="bkn" class="note"></p>
         <div id="ccopyb" class="f" hidden><p class="warn" id="ccopyh"></p><textarea id="ccopyt" class="copyt" readonly aria-label="Testo da copiare"></textarea><button id="ccopyc">Copia il testo</button></div>
         <details id="libd"><summary id="libs">Le mie coreografie</summary><div id="libl" class="lib"></div></details>
@@ -310,10 +372,38 @@ details#libd summary{cursor:pointer;font-weight:600}
         <div class="row"><button id="bprev" class="pri">Vedi come i ragazzi</button><button id="blink">Copia il link</button><button id="bshf">File per i ragazzi</button></div>
         <p id="shn" class="note"></p>
         <div id="scopyb" class="f" hidden><p class="warn" id="scopyh"></p><textarea id="scopyt" class="copyt" readonly aria-label="Testo da copiare"></textarea><button id="scopyc">Copia</button></div>
-        <p class="note">Ogni ragazzo apre il link o il file, tocca la sua sigla e vede il suo percorso con la scaletta. La musica non viaggia: ognuno la carica dal suo telefono.</p>
+        <p class="note">Ogni ragazzo apre il link o il file, tocca la sua sigla e vede il suo percorso con la scaletta. La musica non viaggia nel link: per farla sentire a tutti, crea il video qui sotto.</p>
       </section>
 
-      <section class="card ed" id="fcard">
+      <section class="card ed" id="vcard">
+        <h2>Video con la musica</h2>
+        <p class="note">L'app filma il palco animato con il brano, i conteggi e le note, e ti dà un file video da mettere su Classroom. Il video si crea in tempo reale: tieni questa pagina aperta e in primo piano finché non ha finito.</p>
+        <div class="two">
+          <label class="f"><span class="lbl">Per chi</span><select id="vwho"></select></label>
+          <label class="f"><span class="lbl">Vista</span><select id="vvis"><option value="pub">Pubblico (come un video delle prove)</option><option value="bal">Ballerino</option><option value="spe">Specchio</option></select></label>
+        </div>
+        <p id="vnote" class="note"></p>
+        <div class="row"><button id="bvid" class="pri">Crea video</button><button id="bvstop" hidden>Annulla</button></div>
+        <div id="vprog" class="f" hidden><canvas id="vcan" width="1280" height="720" aria-label="Anteprima del video in registrazione"></canvas><div class="vbar"><i id="vbar"></i></div><p id="vtxt" class="note"></p></div>
+        <p class="note">Il video contiene il brano vero: condividilo solo nel gruppo chiuso della classe (Classroom) e non pubblicarlo su social o YouTube.</p>
+      </section>
+
+      <section class="card ed ez" id="ecard">
+        <div class="row sb"><h2 id="etit">Figura</h2><button class="bun">↶ Annulla</button></div>
+        <div id="ebody" class="f" style="gap:12px">
+          <div class="f" id="edw"><span class="lbl">Quanto dura questa figura</span><div class="seg3" id="egap"></div><p id="egapn" class="note"></p></div>
+          <p id="elast" class="note" hidden>È l'ultima figura: qui il Play si ferma.</p>
+          <div class="f" id="emw"><span class="lbl">Come arrivano i ragazzi in questa figura</span><div class="seg3" id="emov"></div></div>
+          <p id="ewarn" class="warn" hidden></p>
+          <label class="f"><span class="lbl">Nota per i ragazzi</span><input id="enote" type="text" maxlength="80" autocomplete="off" placeholder="es. braccia in alto, sorriso!"></label>
+          <label class="f"><span class="lbl">Disponi tutti in un colpo</span>
+            <select id="edsp"><option value="">Scegli…</option><option value="linea">In linea</option><option value="finestra">A finestra (due file sfalsate)</option><option value="v">A V</option><option value="cerchio">In cerchio</option><option value="quinte">Tutti in quinta</option></select></label>
+          <label class="f" id="ecpw"><span class="lbl">Ripeti una figura già fatta</span><select id="ecp"></select></label>
+        </div>
+        <div class="row"><button class="pri" id="eadd">+ Nuova figura dopo questa</button><button id="edel">Elimina figura</button></div>
+      </section>
+
+      <section class="card ed xp" id="fcard">
         <div class="row sb"><h2 id="ftit">Formazione</h2><button class="bun">↶ Annulla</button></div>
         <div id="fon" class="f" style="gap:10px">
           <div class="three">
@@ -322,9 +412,11 @@ details#libd summary{cursor:pointer;font-weight:600}
             <label class="f" id="fdw"><span class="lbl">Si spostano in</span><select id="fd"></select></label>
           </div>
           <p id="fdn" class="note"></p>
+          <p id="fwarn" class="warn" hidden></p>
           <label class="f"><span class="lbl">Nota per i ragazzi</span><input id="fnt" type="text" maxlength="80" autocomplete="off" placeholder="es. braccia in alto sul 7, sorriso!"></label>
           <label class="f" id="dspw"><span class="lbl">Disponi tutti in questa formazione</span>
             <select id="dsp"><option value="">Scegli…</option><option value="linea">In linea</option><option value="finestra">A finestra (due file sfalsate)</option><option value="v">A V</option><option value="cerchio">In cerchio</option><option value="quinte">Tutti in quinta</option></select></label>
+          <label class="f" id="fcpw"><span class="lbl">Ripeti una formazione già fatta</span><select id="fcp"></select></label>
         </div>
         <p id="foff" class="warn" hidden></p>
         <div class="row"><button class="pri" id="badd">+ Formazione</button><button id="bdelf">Elimina formazione</button></div>
@@ -356,7 +448,7 @@ details#libd summary{cursor:pointer;font-weight:600}
           <select id="ccol"><option value="gruppo">Per gruppo (la forma indica il gruppo)</option><option value="livello">Per livello (la forma resta del gruppo)</option></select></label>
       </section>
 
-      <section class="card ed">
+      <section class="card ed xp">
         <div class="row sb"><h2>Sezioni del brano</h2><button id="bsez">+ Sezione qui</button></div>
         <div id="sezl" class="f" style="gap:8px"></div>
         <p class="note">Intro, strofa, ritornello: compaiono sopra la barra dei conteggi. Toccane una sulla barra per saltarci.</p>
@@ -379,11 +471,14 @@ details#libd summary{cursor:pointer;font-weight:600}
   </div>
 </div>
 
+<p class="vfoot w">Lavagna coreografica · versione 6.0 · 30/11/2026</p>
+<div id="toast" class="toast" role="status" hidden></div>
 <div id="pscheda" aria-hidden="true"></div>
 
 <script>
 var K=100,R=42,M=2.7,CW=16,CO,vista="pub",sel=null,drag=null,undoS=[],cur=0,playing=null,AC=null;
-var PR={showP:true,met:true,cin:true,speed:1,stopF:false,shIni:true};
+var PR={showP:true,met:true,cin:true,speed:1,stopF:false,shIni:true,easy:true};
+var MK=null,WN=6;
 var MODE="edit",DKIND=null,ME=null,LIBERR=false,SHLINK="",SHT=null;
 var EMBED=(function(){try{return window.self!==window.top}catch(e){return true}})();
 var $=function(i){return document.getElementById(i)},svg=$("pal"),svgT=$("tls");
@@ -416,7 +511,14 @@ function fillOf(b,p){return CO.colori=="livello"?LCOL[p.liv]||LCOL.piedi:grp(b.g
 function step(){var p=P();return p.passo>0?p.passo:Math.max(.4,Math.round((p.w/2)/4.5*10)/10)}
 function ink(h){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return(.299*r+.587*g+.114*b)>165?"#1b1a1d":"#ffffff"}
 function snapF(f){return(Math.round(f/45)*45+360)%360}
-function hint(t){$("rtxt").textContent=t}
+var TT=null;
+function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(TT);TT=setTimeout(function(){e.hidden=true},3800)}
+function isEasy(){return MODE=="dancer"?CO.modo=="facile":PR.easy!==false}
+function FW(){return isEasy()?"figura":"formazione"}
+function figAt(c){var k=0;FS().forEach(function(f,j){if(f.c<=c+1e-6)k=j});return k}
+function figLab(k,c){return isEasy()?"Figura "+(k+1)+" · "+mm(Math.max(0,secOf(c))):"Formazione "+(k+1)+" · "+sh(c)}
+function movLab(du,c){return isEasy()?"Arrivano in "+fmt(du*60/CO.musica.bpm).replace(",0","")+" secondi":"Si spostano in "+du+(du==1?" tempo":" tempi")+", da "+lab(c-du)}
+function hint(t,quiet){$("rtxt").textContent=t;if(!quiet)toast(t)}
 function tmsg(h){$("tmsg").hidden=!h;$("tmsg").innerHTML=h}
 
 /* ---------- il tempo: c = (otto-1)*8 + (tempo-1), mezzi tempi ammessi ---------- */
@@ -491,7 +593,7 @@ function dl(name,text){var a=document.createElement("a");a.href=URL.createObject
 function copyText(t,cb){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb(true)},function(){cb(false)});return}}catch(e){}cb(false)}
 function showCopy(pf,help,text){$(pf+"copyb").hidden=!text;$(pf+"copyh").innerHTML=help||"";$(pf+"copyt").value=text||""}
 function openCO(o,msg){pause(true);CO=migra(cl(o));cur=0;sel=null;undoS=[];save();all();restoreMine();window.scrollTo({top:0,behavior:"smooth"});if(msg)hint(msg)}
-function newCO(){var pl=cl(P());libPut();var o=vuota();o.id=newId();o.palco=pl;o.titolo="Nuova coreografia";openCO(o,"Nuova coreografia: dalle un titolo e aggiungi i ragazzi.")}
+function newCO(){var pl=cl(P());libPut();var o=vuota();o.id=newId();o.palco=pl;o.titolo="Nuova coreografia";openCO(o,isEasy()?null:"Nuova coreografia: dalle un titolo e aggiungi i ragazzi.")}
 function libDel(id,bt){if(!bt.dataset.arm){bt.dataset.arm=1;bt.textContent="Sicura?";setTimeout(function(){delete bt.dataset.arm;bt.textContent="Elimina"},3000);return}
   libSave(libLoad().filter(function(x){return x.id!=id}));idbDo("readwrite",function(st){return st.delete("brano:"+id)}).catch(function(){});
   if(id==CO.id){var L=libLoad();if(L.length)openCO(L[0].data,"Coreografia eliminata.");else{var o=vuota();o.id=newId();o.palco=cl(P());o.titolo="Nuova coreografia";openCO(o,"Coreografia eliminata.")}}else libPanel()}
@@ -556,23 +658,159 @@ function stepsFor(id){var F=FS(),out=[];F.forEach(function(f,k){var z=f.pos[id];
   else t="Vai "+dirW(a,z)+(z.curva?", con una curva":"")+": "+low(describe(z.x,z.y));
   if(!z.fuori){var ex=[];if(k==0||mv||snapF(a.f)!=snapF(z.f))ex.push("Guarda "+FT[snapF(z.f)]);
     if(z.liv!="piedi"&&(k==0||mv||a.liv!=z.liv))ex.push(cap(LIVT[z.liv]));else if(k>0&&a.liv!="piedi"&&z.liv=="piedi")ex.push("Torna in piedi");if(ex.length)t+=" "+ex.join(". ")+"."}
-  var st=k&&mv?f.c-du:f.c;out.push({k:k,c:f.c,st:st,when:k&&mv?sh(st)+" → "+sh(f.c)+" ("+du+(du==1?" tempo)":" tempi)"):sh(f.c),sec:(secAt(st)||{}).nome||"",t:t,nota:f.nota||""})});return out}
+  var st=k&&mv?f.c-du:f.c;out.push({k:k,c:f.c,st:st,when:isEasy()?"Figura "+(k+1)+" · "+(k&&mv?"da "+mm(Math.max(0,secOf(st)))+" a "+mm(secOf(f.c)):mm(Math.max(0,secOf(f.c)))):k&&mv?sh(st)+" → "+sh(f.c)+" ("+du+(du==1?" tempo)":" tempi)"):sh(f.c),sec:(secAt(st)||{}).nome||"",t:t,nota:f.nota||""})});return out}
 function whoPanel(){if(MODE!="dancer")return;var b=ME&&bal(ME),h=b?'<div class="row sb"><h2>Sei '+esc(b.ini)+(b.nome?" · "+esc(b.nome):"")+'</h2><span class="note">Non sei tu? Tocca la tua sigla.</span></div>':'<h2>Chi sei?</h2><p class="note">Tocca la tua sigla: vedrai la tua pedina evidenziata e la scaletta dei tuoi spostamenti.</p>';
   h+='<div class="who">'+CO.ballerini.map(function(x){var g=grp(x.gruppo);return'<button class="'+(x.id==ME?"on":"")+'" style="background:'+g.colore+';border-color:'+g.colore+';color:'+ink(g.colore)+'" onclick="setMe(\''+x.id+'\')"><span>'+esc(x.ini)+'</span>'+(x.nome?"<small>"+esc(x.nome)+"</small>":"")+'</button>'}).join("")+'</div>';$("dwho").innerHTML=h;
   var t=CO.titolo||"Coreografia";$("dbart").innerHTML=DKIND=="preview"?"<b>Anteprima:</b> ecco cosa vedono i ragazzi quando aprono il tuo link o il tuo file.":"<b>"+esc(t)+"</b> · coreografia condivisa dall'insegnante";
   $("dexit").hidden=DKIND!="preview";$("dcopy").hidden=DKIND!="shared"}
-function dstepsPanel(){if(MODE!="dancer")return;$("bprint").hidden=EMBED||!ME;$("dprn").textContent=EMBED&&ME?"La stampa della scheda funziona dal sito o dal file dell'app, non da questa anteprima.":"";
+function dstepsPanel(){if(MODE!="dancer")return;$("bprint").hidden=EMBED;$("dprn").textContent=EMBED&&ME?"La stampa della scheda funziona dal sito o dal file dell'app, non da questa anteprima.":"";
   if(!ME){$("dstl").innerHTML='<p class="note">Scegli chi sei qui sopra.</p>';return}
   $("dstl").innerHTML='<ol class="steps">'+stepsFor(ME).map(function(x){return'<li data-st="'+x.st+'"><button onclick="go('+x.c+')"><span class="when">'+esc(x.when)+'</span>'+(x.sec?'<span class="secl">'+esc(x.sec)+'</span>':'')+'<span>'+esc(x.t)+'</span>'+(x.nota?'<span class="nt">'+esc(x.nota)+'</span>':'')+'</button></li>'}).join("")+'</ol>';stepHi()}
 function stepHi(){if(MODE!="dancer")return;var li=document.querySelectorAll("#dstl li"),on=-1;li.forEach(function(e,i){if(+e.getAttribute("data-st")<=cur+1e-6)on=i});li.forEach(function(e,i){e.classList.toggle("on",i==on)})}
 function mini(k,id){var r=stageStr(),F=FS()[k],o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+r.vb+'">'+r.o;
+  if(!id){if(k>0)CO.ballerini.forEach(function(b){var a=FS()[k-1].pos[b.id],z=F.pos[b.id];if(a&&z&&Math.hypot(a.x-z.x,a.y-z.y)>.15){var C=z.curva||{x:(a.x+z.x)/2,y:(a.y+z.y)/2};o+='<path class="trk" style="stroke:#333" d="M'+T(a.x,a.y)+" Q"+T(C.x,C.y)+" "+T(z.x,z.y)+'"/>'}});
+    CO.ballerini.forEach(function(b){o+=pedina(b,F.pos[b.id],false,true,false)});return o+"</svg>"}
   if(k>0){var a=FS()[k-1].pos[id],z=F.pos[id];if(Math.hypot(a.x-z.x,a.y-z.y)>.15){var C=z.curva||{x:(a.x+z.x)/2,y:(a.y+z.y)/2};o+='<path class="trk on" style="stroke:#111" d="M'+T(a.x,a.y)+" Q"+T(C.x,C.y)+" "+T(z.x,z.y)+'"/><circle class="ghost" style="stroke:#111" cx="'+T(a.x,a.y)[0]+'" cy="'+T(a.x,a.y)[1]+'" r="'+R*.8+'"/>'}}
   CO.ballerini.forEach(function(b){if(b.id!=id)o+=pedina(b,F.pos[b.id],false,true,true)});return o+pedina(bal(id),F.pos[id],true,true,false)+"</svg>"}
-function printScheda(){if(!ME)return;var b=bal(ME),h='<h1>'+esc(CO.titolo||"Coreografia")+'</h1><p><b>'+esc(b.ini)+(b.nome?" · "+esc(b.nome):"")+'</b> · '+(CO.musica.titolo?esc(CO.musica.titolo)+" · ":"")+String(CO.musica.bpm).replace(".",",")+' BPM · disegni in vista '+{pub:"pubblico",bal:"ballerino",spe:"specchio"}[vista]+'</p><div class="ps-grid">';
+function moves(k){var F=FS(),A=k?F[k-1]:null,Z=F[k],ent=[],usc=[];if(!A)return"";CO.ballerini.forEach(function(b){var a=A.pos[b.id],z=Z.pos[b.id];if(!a||!z)return;if(a.fuori&&!z.fuori)ent.push(b.ini+" ("+qname(a.via)+")");if(!a.fuori&&z.fuori)usc.push(b.ini+" ("+qname(z.via)+")")});
+  return(ent.length?"Entrano: "+ent.join(", ")+". ":"")+(usc.length?"Escono: "+usc.join(", ")+".":"")}
+function printCoreo(){if(EMBED){toast("La stampa funziona dal sito o dal file dell'app, non da questa anteprima.");return}
+  var F=FS(),h='<h1>'+esc(CO.titolo||"Coreografia")+'</h1><p>'+(CO.musica.titolo?esc(CO.musica.titolo)+" · ":"")+String(CO.musica.bpm).replace(".",",")+' BPM · '+CO.ballerini.length+' ragazzi · disegni in vista '+{pub:"pubblico",bal:"ballerino",spe:"specchio"}[vista]+'<br>'+
+    CO.gruppi.map(function(g){var bs=CO.ballerini.filter(function(b){return b.gruppo==g.id});return bs.length?"<b>"+esc(g.nome)+"</b>: "+bs.map(function(b){return esc(b.ini)+(b.nome?" ("+esc(b.nome)+")":"")}).join(", "):""}).filter(Boolean).join(" · ")+'</p><div class="ps-grid">';
+  F.forEach(function(f,k){var du=k?Math.min(f.dur,f.c-F[k-1].c):0,se=secAt(f.c),mv=moves(k);
+    h+='<div class="ps-item">'+mini(k,null)+'<p><b>'+esc(figLab(k,f.c))+'</b>'+(se?" · "+esc(se.nome):"")+(k?"<br>"+esc(movLab(du,f.c)):"<br>Partenza")+(mv?"<br>"+esc(mv):"")+(f.nota?'<br><i>'+esc(f.nota)+'</i>':'')+'</p></div>'});
+  $("pscheda").innerHTML=h+'</div>';try{window.print()}catch(e){}}
+function printScheda(){if(!ME){toast("Prima tocca la tua sigla in «Chi sei?».");return}if(EMBED){toast("La stampa funziona dal sito o dal file dell'app, non da questa anteprima.");return}var b=bal(ME),h='<h1>'+esc(CO.titolo||"Coreografia")+'</h1><p><b>'+esc(b.ini)+(b.nome?" · "+esc(b.nome):"")+'</b> · '+(CO.musica.titolo?esc(CO.musica.titolo)+" · ":"")+String(CO.musica.bpm).replace(".",",")+' BPM · disegni in vista '+{pub:"pubblico",bal:"ballerino",spe:"specchio"}[vista]+'</p><div class="ps-grid">';
   stepsFor(ME).forEach(function(x){h+='<div class="ps-item">'+mini(x.k,ME)+'<p><b>'+esc(x.when)+'</b>'+(x.sec?" · "+esc(x.sec):"")+'<br>'+esc(x.t)+(x.nota?'<br><i>'+esc(x.nota)+'</i>':'')+'</p></div>'});
   $("pscheda").innerHTML=h+'</div>';try{window.print()}catch(e){}}
+/* ---------- video con la musica: il palco animato registrato in tempo reale ---------- */
+var VREC=null,VCAN_OK=!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
+function vMime(){var c=["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4;codecs=avc1,mp4a","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];for(var i=0;i<c.length;i++)try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(e){}return""}
+function vRange(){var F=FS(),last=F[F.length-1].c,st=isEasy()&&MUS?0:Math.min(0,secOf(-4)),en=secOf(last+8);if(MUS&&MUS.dur)en=Math.min(Math.max(MUS.dur+.3,secOf(last)+2),en);return[st,Math.max(en,st+2)]}
+function vpanel(){var w=$("vwho"),v=w.value;w.innerHTML='<option value="all">Tutti insieme (un video)</option>'+(CO.ballerini.length>1?'<option value="each">Un video per ogni ragazzo ('+CO.ballerini.length+' video)</option>':"")+CO.ballerini.map(function(b){return'<option value="'+b.id+'">Solo '+esc(b.ini)+(b.nome?" · "+esc(b.nome):"")+'</option>'}).join("");
+  if([].some.call(w.options,function(o){return o.value==v}))w.value=v;
+  var r=vRange(),d=r[1]-r[0],n=w.value=="each"?CO.ballerini.length:1,txt="";
+  if(!VCAN_OK||!vMime())txt="Questo browser non sa creare video: usa Chrome o Edge sul computer.";
+  else if(EMBED)txt="Nell'anteprima di Claude il video non si può scaricare: crealo dal sito (test--lavagna-coreografica.netlify.app).";
+  else txt="Ogni video dura "+mm(d)+(n>1?" · in tutto circa "+mm(d*n):"")+". "+(MUS?"Con il brano «"+esc(MUS.name)+"».":"<b>Nessun brano caricato</b>: il video avrà il metronomo. Carica il brano nel riquadro Musica.")+(vMime().indexOf("avc1")>=0?" Formato MP4: si apre su tutti i telefoni.":" Questo browser crea video WebM: si aprono su Android e sui computer, non sempre sull'iPhone. Con Chrome o Edge aggiornati sul computer ottieni un MP4 che va ovunque.");
+  $("vnote").innerHTML=txt;$("bvid").disabled=!!VREC||!VCAN_OK||!vMime()||EMBED}
+function svgImg(str){return new Promise(function(res,rej){var u=URL.createObjectURL(new Blob([str],{type:"image/svg+xml"})),im=new Image();im.onload=function(){res(im);setTimeout(function(){URL.revokeObjectURL(u)},1000)};im.onerror=rej;im.src=u})}
+function shapePath(g,f,x,y,r){g.beginPath();if(f=="quadrato"){var q=r*.86,rr=r*.18;g.moveTo(x-q+rr,y-q);g.arcTo(x+q,y-q,x+q,y+q,rr);g.arcTo(x+q,y+q,x-q,y+q,rr);g.arcTo(x-q,y+q,x-q,y-q,rr);g.arcTo(x-q,y-q,x+q,y-q,rr)}
+  else if(f=="triangolo"){g.moveTo(x,y-r*1.2);g.lineTo(x+r*1.12,y+r*.78);g.lineTo(x-r*1.12,y+r*.78)}else if(f=="rombo"){g.moveTo(x,y-r*1.2);g.lineTo(x+r*1.2,y);g.lineTo(x,y+r*1.2);g.lineTo(x-r*1.2,y)}else g.arc(x,y,r,0,Math.PI*2);g.closePath()}
+function cPed(g,b,p,isSel,dim,map,k){var gr=grp(b.gruppo),col=fillOf(b,p),a=map(T(p.x,p.y)),x=a[0],y=a[1],r=R*k;g.save();g.globalAlpha=dim?.3:p.fuori?.85:1;g.lineJoin="round";
+  if(isSel){g.setLineDash([9*k,6*k]);g.lineWidth=5*k;g.strokeStyle="#f2c230";g.beginPath();g.arc(x,y,r*1.95,0,Math.PI*2);g.stroke();g.setLineDash([])}
+  var v=dirS(p.f),px=-v[1],py=v[0];g.beginPath();g.moveTo(x+v[0]*r*1.75,y+v[1]*r*1.75);g.lineTo(x+v[0]*r*1.05+px*r*.55,y+v[1]*r*1.05+py*r*.55);g.lineTo(x+v[0]*r*1.05-px*r*.55,y+v[1]*r*1.05-py*r*.55);g.closePath();g.fillStyle=col;g.fill();g.lineWidth=4*k;g.strokeStyle="#fff";g.stroke();
+  shapePath(g,gr.forma,x,y,r);g.fill();g.lineWidth=r/9;g.stroke();
+  var t=String(b.ini||"?");g.fillStyle=ink(col);g.font="700 "+Math.round((t.length<=2?R*.82:R*.6)*k)+"px 'Barlow Condensed','Arial Narrow',sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(t,x,y+(gr.forma=="triangolo"?r*.2:0));
+  if(LB[p.liv]){var bx=x+r*.95,by=y-r*.95;g.beginPath();g.arc(bx,by,17*k,0,Math.PI*2);g.fillStyle="#f3efe6";g.fill();g.lineWidth=3*k;g.strokeStyle="#2b292e";g.stroke();g.fillStyle="#2b292e";g.font="700 "+Math.round((LB[p.liv].length>1?17:22)*k)+"px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(LB[p.liv],bx,by)}g.restore()}
+function wrapT(g,t,x,y,w,lh,max){var ws=String(t).split(" "),l="",n=0;for(var i=0;i<ws.length;i++){var tt=l?l+" "+ws[i]:ws[i];if(g.measureText(tt).width>w&&l){g.fillText(l,x,y+n*lh);n++;l=ws[i];if(n>=max-1){var rest=ws.slice(i).join(" ");while(g.measureText(rest+"…").width>w&&rest.length)rest=rest.slice(0,-1);g.fillText(rest+(i<ws.length?"…":""),x,y+n*lh);return n+1}}else l=tt}if(l){g.fillText(l,x,y+n*lh);n++}return n}
+function vFrame(g,ctx,id,s,bg,box,steps){var c=cOf(s),cc=Math.max(0,c),k=box.k;g.fillStyle="#141217";g.fillRect(0,0,1280,720);g.drawImage(bg,box.x,box.y,box.w,box.h);
+  var map=function(a){return[box.x+(a[0]-box.vx)*k,box.y+(a[1]-box.vy)*k]};
+  if(id){var ni=nextIdx(cc);if(ni>0){var A=FS()[ni-1].pos[id],Z=FS()[ni].pos[id];if(Math.hypot(A.x-Z.x,A.y-Z.y)>.15){var C=Z.curva||{x:(A.x+Z.x)/2,y:(A.y+Z.y)/2},p1=map(T(A.x,A.y)),pc=map(T(C.x,C.y)),p2=map(T(Z.x,Z.y));g.save();g.setLineDash([14*k,10*k]);g.lineWidth=6*k;g.strokeStyle="rgba(242,194,48,.85)";g.beginPath();g.moveTo(p1[0],p1[1]);g.quadraticCurveTo(pc[0],pc[1],p2[0],p2[1]);g.stroke();g.restore()}}}
+  CO.ballerini.forEach(function(b){if(b.id!=id)cPed(g,b,cpos(b.id,cc),false,!!id,map,k)});if(id)cPed(g,bal(id),cpos(id,cc),true,false,map,k);
+  var X=box.x+box.w+28,W=1280-X-28,y=56;g.textAlign="left";g.textBaseline="alphabetic";
+  g.fillStyle="#a59ba9";g.font="600 20px 'Source Sans 3',system-ui,sans-serif";wrapT(g,CO.titolo||"Coreografia",X,y,W,24,2);y+=56;
+  if(id){var b=bal(id),gc=grp(b.gruppo).colore;g.fillStyle=gc;g.fillRect(X,y-34,Math.max(70,g.measureText(b.ini).width+40),46);g.fillStyle=ink(gc);g.font="700 34px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(b.ini,X+16,y);y+=50}
+  if(c<0){var n=Math.floor(c+4);g.fillStyle="#f2c230";g.font="700 96px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(n>=0?String(5+n):"Intro",X,y+80);y+=110}
+  else{g.fillStyle="#efeaf1";g.font="700 64px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(isEasy()?"FIGURA "+(figAt(cc)+1):"OTTO "+(Math.floor(c/8)+1),X,y+56);g.fillStyle="#f2c230";g.font="700 44px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(isEasy()?mm(Math.max(0,s)):"TEMPO "+(Math.floor(c%8)+1),X,y+106);y+=134;
+    var se=secAt(cc);if(se){g.fillStyle="#e57a98";g.font="700 24px 'Barlow Condensed','Arial Narrow',sans-serif";g.fillText(se.nome.toUpperCase(),X,y);y+=36}}
+  g.fillStyle="#efeaf1";g.font="400 21px 'Source Sans 3',system-ui,sans-serif";
+  if(id&&steps){var on=null;steps.forEach(function(x){if(x.st<=cc+1e-6)on=x});if(on){var nl=wrapT(g,on.t,X,y,W,27,8);y+=nl*27+10;if(on.nota){g.fillStyle="#a59ba9";g.font="italic 400 19px 'Source Sans 3',system-ui,sans-serif";wrapT(g,on.nota,X,y,W,25,3)}}}
+  else{var fk=0;FS().forEach(function(f,i){if(f.c<=cc+1e-6)fk=i});var nt=FS()[fk].nota;if(nt)wrapT(g,nt,X,y,W,27,6)}
+  var r=box.rng,fr=clamp((s-r[0])/(r[1]-r[0]),0,1),by=690;g.fillStyle="#39333d";g.fillRect(28,by,1224,8);g.fillStyle="#e57a98";g.fillRect(28,by,1224*fr,8);
+  g.fillStyle="#efeaf1";FS().forEach(function(f){var q=clamp((secOf(f.c)-r[0])/(r[1]-r[0]),0,1);g.fillRect(28+1224*q-2,by-6,4,20)});
+  g.fillStyle="#a59ba9";g.font="600 16px 'Source Sans 3',system-ui,sans-serif";g.textAlign="right";g.fillText("Lavagna coreografica",1252,by-14)}
+function decodeFull(blob,ctx){return(blob.arrayBuffer?blob.arrayBuffer():new Response(blob).arrayBuffer()).then(function(buf){return new Promise(function(res,rej){var q=ctx.decodeAudioData(buf,res,rej);if(q&&q.then)q.then(res,rej)})})}
+function dlBlob(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+function vStart(){if(VREC||EMBED||!VCAN_OK)return;var ctx=ac();if(!ctx){toast("Questo browser non riesce a usare l'audio per il video.");return}pause(true);
+  var who=$("vwho").value,jobs=who=="all"?[null]:who=="each"?CO.ballerini.map(function(b){return b.id}):[who];
+  VREC={jobs:jobs,i:0,stop:false,abuf:null,vis:$("vvis").value,old:vista,done:0};$("bvid").disabled=true;$("bvstop").hidden=false;$("vprog").hidden=false;$("vtxt").textContent="Preparo…";
+  (MUS&&MUS.blob?decodeFull(MUS.blob,ctx).catch(function(){return BUF}):Promise.resolve(null)).then(function(ab){VREC.abuf=ab;vNext()})}
+function vEnd(msg){if(!VREC)return;vista=VREC.old;VREC=null;$("bvstop").hidden=true;$("vbar").style.width="0";$("vtxt").textContent=msg||"";renderStage();renderFg();vpanel();if(msg)toast(msg)}
+function vNext(){var V=VREC;if(!V)return;if(V.stop||V.i>=V.jobs.length){vEnd(V.stop?"Video annullato.":V.done==1?"Video pronto: lo trovi nella cartella Download.":V.done+" video pronti: li trovi nella cartella Download.");return}
+  vRecord(V.jobs[V.i]).then(function(){V.i++;vNext()}).catch(function(e){vEnd("Non sono riuscito a creare il video. Riprova con Chrome o Edge aggiornati.")})}
+function vRecord(id){var V=VREC,ctx=AC;vista=V.vis;var r=stageStr(),vb=r.vb.split(" ").map(Number),k=Math.min(860/vb[2],640/vb[3]),box={vx:vb[0],vy:vb[1],k:k,w:vb[2]*k,h:vb[3]*k,x:24,y:(720-30-vb[3]*k)/2,rng:vRange()};
+  var css=$("appcss").textContent,svgS='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(box.w*2)+'" height="'+Math.round(box.h*2)+'" viewBox="'+r.vb+'"><style>'+css.replace(/<\/?style>/g,"")+'</style>'+r.o+'</svg>';
+  var steps=id?stepsFor(id):null;
+  return svgImg(svgS).then(function(bg){return new Promise(function(res,rej){
+    var can=$("vcan"),g=can.getContext("2d"),vs=can.captureStream(30),dest=ctx.createMediaStreamDestination(),ms=new MediaStream(vs.getVideoTracks().concat(dest.stream.getAudioTracks())),mime=vMime(),ch=[],rec;
+    try{rec=new MediaRecorder(ms,{mimeType:mime,videoBitsPerSecond:4000000,audioBitsPerSecond:160000})}catch(e){return rej(e)}
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+    var rng=box.rng,T0=ctx.currentTime+.6,src=null,mon=ctx.createGain();mon.gain.value=.5;mon.connect(ctx.destination);
+    if(V.abuf){src=ctx.createBufferSource();src.buffer=V.abuf;src.connect(dest);src.connect(mon);src.start(T0+Math.max(0,-rng[0]),Math.max(0,rng[0]))}
+    else{var last=FS()[FS().length-1].c;for(var b=-4;b<=last;b++){var t=T0+(secOf(b)-rng[0]);if(t<T0)continue;var o=ctx.createOscillator(),gn=ctx.createGain();o.frequency.value=b<0?1175:((b%8)+8)%8==0?1760:880;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.5,t+.004);gn.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(gn);gn.connect(dest);gn.connect(mon);o.start(t);o.stop(t+.09)}}
+    rec.onstop=function(){try{if(src)src.stop()}catch(e){}mon.disconnect();vs.getTracks().forEach(function(t){t.stop()});
+      if(V.stop)return res();var ext=mime.indexOf("mp4")>=0?".mp4":".webm",blob=new Blob(ch,{type:mime.split(";")[0]});dlBlob(slug(CO.titolo)+(id?"-"+slug(bal(id).ini):"-tutti")+ext,blob);V.done++;res()};
+    vFrame(g,ctx,id,rng[0],bg,box,steps);rec.start(1000);var warned=false;
+    (function fr(){if(!VREC){try{rec.stop()}catch(e){}return}var sNow=rng[0]+(ctx.currentTime-T0);vFrame(g,ctx,id,Math.max(rng[0],sNow),bg,box,steps);
+      var tot=rng[1]-rng[0],done=clamp((sNow-rng[0])/tot,0,1);$("vbar").style.width=((V.i+done)/V.jobs.length*100).toFixed(1)+"%";
+      $("vtxt").textContent=(V.jobs.length>1?"Video "+(V.i+1)+" di "+V.jobs.length+(id?" ("+bal(id).ini+")":"")+" · ":"")+mm(Math.max(0,sNow-rng[0]))+" di "+mm(tot)+(document.hidden?" · ATTENZIONE: torna su questa pagina, se è nascosta il video si blocca":"");
+      if(ctx.state!="running"&&!warned&&ctx.currentTime==0){warned=true;$("vtxt").textContent="Il browser ha bloccato l'audio: tocca Annulla e poi di nuovo Crea video."}
+      if(V.stop||sNow>=rng[1]){try{rec.stop()}catch(e){}return}requestAnimationFrame(fr)})()})})}
+
+/* ---------- modalità facile: figure invece di conteggi ---------- */
+function figClock(){var F=FS(),k=figAt(cur),n=nextIdx(cur);if(n>0){var du=Math.min(F[n].dur,F[n].c-F[n-1].c);if(cur>F[n].c-du+1e-6)return"→ Figura "+(n+1)}return"Figura "+(k+1)}
+function fstripR(){var e=$("fstrip");if(!e)return;var F=FS(),ed=MODE=="edit";
+  e.innerHTML=F.map(function(f,j){return'<button class="fig" data-k="'+j+'" onclick="go('+f.c+')" aria-label="Figura '+(j+1)+'"><small>Figura</small>'+(j+1)+'</button>'}).join("")+(ed?'<button class="fig add" onclick="addFig()">+ Nuova<br>figura</button>':"");fstripHi()}
+function fstripHi(){var k=figAt(cur),on=fi();document.querySelectorAll("#fstrip .fig[data-k]").forEach(function(b){var j=+b.getAttribute("data-k");b.classList.toggle("on",on>=0?j==on:j==k)})}
+function benchR(){var e=$("bench");if(!e||!isEasy()||MODE!="edit")return;var b=sel&&bal(sel),ok=fi()>=0;
+  e.innerHTML='<p class="note">'+(!CO.ballerini.length?"Aggiungi i ragazzi con <b>+ Ragazzo</b>.":b?(ok?"<b>"+esc(b.ini)+"</b> selezionato: ora tocca il punto del palco dove deve andare.":"Per spostare i ragazzi tocca prima una figura."):"Tocca una sigla, poi tocca il punto del palco dove deve stare. Puoi anche trascinare le pedine.")+'</p><div class="chips">'+
+  CO.ballerini.map(function(x){var g=grp(x.gruppo);return'<button class="chip'+(x.id==sel?" sel":"")+'" style="background:'+g.colore+';color:'+ink(g.colore)+';border-color:'+g.colore+'" onclick="benchPick(\''+x.id+'\')">'+esc(x.ini)+'</button>'}).join("")+'<button onclick="addB(CO.gruppi[0].id)">+ Ragazzo</button></div>'}
+function benchPick(id){sel=sel==id?null:id;refresh()}
+function shiftFrom(j,d){var F=FS();for(var k=j;k<F.length;k++)F[k].c=Math.round((F[k].c+d)*2)/2}
+function addFig(){pause(true);var F=FS(),i=fi();if(i<0)i=figAt(cur);snap();var A=F[i],nx=F[i+1],c=nx?nx.c:A.c+16;if(nx)shiftFrom(i+1,16);
+  var nf={c:c,dur:Math.min(4,c-A.c),nota:"",pos:cl(A.pos)};CO.ballerini.forEach(function(b){if(nf.pos[b.id])nf.pos[b.id].curva=null});
+  F.push(nf);F.sort(byC);cur=c;sel=null;CO.esempio=false;save();all();toast("Figura "+(F.indexOf(nf)+1)+": è una copia della precedente. Sposta solo i ragazzi che cambiano posto.")}
+function delFig(bt){var i=fi(),F=FS();if(i<=0)return;if(!bt.dataset.arm){bt.dataset.arm=1;bt.textContent="Confermi? Tocca di nuovo";setTimeout(function(){delete bt.dataset.arm;bt.textContent="Elimina figura"},3000);return}
+  delete bt.dataset.arm;bt.textContent="Elimina figura";snap();var gap=F[i+1]?F[i+1].c-F[i].c:0;F.splice(i,1);shiftFrom(i,-gap);cur=F[i-1].c;save();all()}
+var GAPS=[[8,"Corta"],[16,"Media"],[32,"Lunga"]],MOVS=[[2,"Veloce"],[4,"Normale"],[8,"Lento"]];
+function secs(t){var v=t*60/CO.musica.bpm;return(Math.round(v*10)/10).toString().replace(".",",")+" s"}
+function setGap(i,g){var F=FS();if(!F[i+1])return;snap();shiftFrom(i+1,F[i].c+g-F[i+1].c);save();refresh()}
+function setMov(i,d){var F=FS();if(i<=0)return;snap();F[i].dur=d;save();refresh()}
+function epanel(){if(!isEasy()||MODE!="edit")return;var i=fi(),F=FS(),n=F.length,a=document.activeElement;$("ebody").hidden=i<0;$("eadd").hidden=i<0;$("edel").hidden=i<=0;
+  if(i<0){$("etit").textContent="Tocca una figura";return}
+  $("etit").textContent="Figura "+(i+1)+" di "+n;var gap=i<n-1?F[i+1].c-F[i].c:null;$("edw").hidden=gap==null;$("elast").hidden=gap!=null;
+  if(gap!=null){$("egap").innerHTML=GAPS.map(function(x){return'<button class="'+(gap==x[0]?"on":"")+'" onclick="setGap('+i+','+x[0]+')">'+x[1]+'<small>'+secs(x[0])+'</small></button>'}).join("");
+    $("egapn").textContent=(GAPS.some(function(x){return x[0]==gap})?"":"Ora dura "+secs(gap)+", come l'hai segnata sulla musica. ")+(CO.sullaMusica?"Se cambi la durata, si spostano anche le figure dopo: poi rimettile sulla musica.":"")}
+  $("emw").hidden=i==0;if(i>0){var du=F[i].dur;$("emov").innerHTML=MOVS.map(function(x){return'<button class="'+(du==x[0]?"on":"")+'" onclick="setMov('+i+','+x[0]+')">'+x[1]+'<small>'+secs(x[0])+'</small></button>'}).join("")}
+  var np=nearPairs(F[i]);$("ewarn").hidden=!np.length;if(np.length)$("ewarn").innerHTML="<b>Troppo vicini:</b> "+np.slice(0,4).map(function(q){return esc(q[0].ini)+" e "+esc(q[1].ini)}).join(", ")+(np.length>4?"…":"")+" sono a meno di 80 cm.";
+  if(a!=$("enote"))$("enote").value=F[i].nota||"";
+  $("ecpw").hidden=n<2;$("ecp").innerHTML='<option value="">Copia le posizioni da…</option>'+F.map(function(f,k){return k==i?"":'<option value="'+k+'">Figura '+(k+1)+(f.nota?" · "+esc(f.nota.slice(0,30)):"")+'</option>'}).join("")}
+function copyFig(k){var i=fi();if(i<0||isNaN(k))return;snap();var F=FS(),A=F[k],Z=F[i];CO.ballerini.forEach(function(b){var a=A.pos[b.id],z=Z.pos[b.id];if(!a||!z)return;z.x=a.x;z.y=a.y;z.f=a.f;z.liv=a.liv;z.curva=null;setVia(z)});save();refresh();toast("Posizioni copiate dalla "+FW()+" "+(k+1)+".")}
+/* metti le figure sulla musica: si tocca quando i ragazzi devono partire */
+function mkpanel(){if(!$("mkcard"))return;var F=FS(),on=!!(playing&&playing.mark&&MK);$("mkidle").hidden=on;$("mkrun").hidden=!on;
+  if(!on){$("mkt").innerHTML=!MUS?"Prima carica il brano qui sopra, nel riquadro <b>Musica</b>.":F.length<2?"Prima disegna almeno 2 figure.":"Hai <b>"+F.length+" figure</b>. Premi <b>Inizia</b>: il brano parte dall'inizio. Ogni volta che i ragazzi devono <b>partire</b> verso la figura successiva, tocca il pulsante grande."+(CO.sullaMusica?" Le figure sono già sulla musica: puoi rifarlo quando vuoi.":"");$("bmk").disabled=!MUS||F.length<2;return}
+  var k=MK.k;$("bcambio").textContent=k<F.length?"Via verso la figura "+(k+1)+"!":"Fatto ✓";$("bcambio").disabled=k>=F.length;
+  $("mkst").innerHTML=k<F.length?"Sul palco: <b>figura "+k+"</b>. Tocca quando devono partire verso la "+(k+1)+".":"<b>Tutte le figure sono sulla musica.</b> Ascolta il risultato e premi Ferma quando vuoi."}
+function markStart(){if(!MUS||!MUS.dur){toast("Prima carica il brano nel riquadro Musica.");return}if(FS().length<2){toast("Disegna almeno 2 figure prima di metterle sulla musica.");return}
+  pause(true);ac();MK={k:1,undo:false};sel=null;cur=0;playing={s:0,p:nowP(),rate:1,c0:-1e9,prev:-1e9,next:1e12,aud:true,stopAt:null,mark:true,nomet:true};plStart(0,1);
+  $("bpl").textContent="❚❚ Pausa";refresh();requestAnimationFrame(tick);if(window.innerWidth<920)$("mkcard").scrollIntoView({behavior:"smooth",block:"center"})}
+function markTap(){if(!playing||!playing.mark||!MK)return;var F=FS(),k=MK.k;if(k>=F.length)return;if(!MK.undo){snap();MK.undo=true}
+  var ct=Math.round(cOf(songNow())*2)/2,du=F[k].dur||4,nc=Math.max(F[k-1].c+.5,ct+du);shiftFrom(k,nc-F[k].c);MK.k++;CO.sullaMusica=true;save();fstripR();mkpanel();
+  var b=$("bcambio");b.classList.add("on");setTimeout(function(){b.classList.remove("on")},120);if(MK.k>=F.length)toast("Fatto! Tutte le figure sono sulla musica.")}
+function markTick(p,s,c){var F=FS(),k=MK?MK.k:F.length,hold=k<F.length?F[k].c-Math.min(F[k].dur,F[k].c-F[k-1].c):1e9;
+  cur=Math.max(0,Math.min(c,hold));renderFg();ph();if(!MUS||s>=MUS.dur){var all1=MK&&MK.k>=F.length,n=MK?MK.k:0;pause();toast(all1?"Brano finito. Premi ▶ Play per rivedere la coreografia con la musica.":"Il brano è finito: hai messo sulla musica "+n+" figure su "+F.length+". Puoi ripetere quando vuoi.");return}
+  requestAnimationFrame(tick)}
+(function(){var h="";for(var n=1;n<=12;n++)h+='<button data-n="'+n+'">'+n+'</button>';$("wnum").innerHTML=h;
+  function sig(){$("wnum").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",+b.dataset.n==WN)});var L="ABCDEFGHILMNOPQRSTUVZ",o="";for(var i=0;i<WN;i++){var v=$("wi"+i)?$("wi"+i).value:"";o+='<input id="wi'+i+'" type="text" maxlength="3" autocomplete="off" placeholder="'+L[i]+'" value="'+esc(v)+'" aria-label="Sigla del ragazzo '+(i+1)+'">'}$("wsig").innerHTML=o}
+  $("wnum").addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(b){WN=+b.dataset.n;sig()}});sig();
+  $("wgo").addEventListener("click",function(){var L="ABCDEFGHILMNOPQRSTUVZ",seen={};snap();if($("wtit").value.trim())CO.titolo=$("wtit").value.trim();
+    for(var i=0;i<WN;i++){var v=(($("wi"+i)||{}).value||"").trim().toUpperCase().slice(0,3)||L[i];while(seen[v])v=v.slice(0,2)+(i+1);seen[v]=1;addB(CO.gruppi[0].id,v,1)}
+    dispose("linea",1,FS()[0]);cur=0;sel=null;save();all();window.scrollTo({top:0,behavior:"smooth"});toast("Ecco i tuoi ragazzi! Tocca una sigla sotto il palco, poi tocca il punto dove deve stare.")})})();
+$("mz-e").addEventListener("click",function(){if(PR.easy!==false)return;pause(true);PR.easy=true;cur=FS()[figAt(cur)].c;save();all();toast("Modalità facile: lavori a figure, senza conteggi.")});
+$("mz-x").addEventListener("click",function(){if(PR.easy===false)return;pause(true);PR.easy=false;save();all();toast("Modalità esperta: conteggi a otto, sezioni e attacco.")});
+$("bmine").addEventListener("click",function(){newCO()});
+$("eadd").addEventListener("click",addFig);$("edel").addEventListener("click",function(){delFig(this)});
+$("enote").addEventListener("focus",snap);$("enote").addEventListener("input",function(){var f=edF();if(!f)return;f.nota=this.value;save();ph()});
+$("edsp").addEventListener("change",function(){if(this.value)dispose(this.value);this.value=""});
+$("ecp").addEventListener("change",function(){if(this.value!=="")copyFig(+this.value);this.value=""});
+$("bmk").addEventListener("click",markStart);$("bmkstop").addEventListener("click",function(){pause()});
+$("bcambio").addEventListener("pointerdown",function(e){e.preventDefault();markTap()});$("bcambio").addEventListener("click",function(e){if(e.detail===0)markTap()});
+
 function startMusic(){if(CO.esempio)loadExampleMusic();else restoreMine()}
-function save(){try{localStorage.setItem("dz-pref",JSON.stringify(PR));localStorage.setItem(MODE=="dancer"?"dz-vista-d":"dz-vista",vista)}catch(e){}
+function save(){if(MODE!="dancer"&&CO)CO.modo=PR.easy===false?"esperta":"facile";
+  saveRaw()}
+function saveRaw(){try{localStorage.setItem("dz-pref",JSON.stringify(PR));localStorage.setItem(MODE=="dancer"?"dz-vista-d":"dz-vista",vista)}catch(e){}
   if(MODE=="dancer")return;try{localStorage.setItem("dz-coreo",JSON.stringify(CO))}catch(e){}libPut()}
 function snap(){undoS.push(JSON.stringify({CO:CO,cur:cur}));if(undoS.length>60)undoS.shift()}
 function undo(){if(!undoS.length)return;pause(true);var u=JSON.parse(undoS.pop());CO=u.CO;cur=u.cur;if(sel&&!bal(sel))sel=null;save();all()}
@@ -584,7 +822,7 @@ function addB(g,ini,sil){if(!sil)snap();var id=nid(),n=CO.ballerini.length;
   if(!ini){var L="ABCDEFGHIJKLMNOPQRSTUVZ";ini=L[n%L.length]+(n>=L.length?Math.floor(n/L.length)+1:"")}
   var s=freeSpot();
   CO.ballerini.push({id:id,nome:"",ini:ini,gruppo:g,cast:["A"]});CO.formazioni.forEach(function(F){F.pos[id]={x:s[0],y:s[1],f:0,liv:"piedi",fuori:false,via:null,curva:null}});
-  if(!sil){sel=id;save();all();if(window.innerWidth>=920){$("bi").focus();$("bi").select()}}}
+  if(!sil){sel=id;save();all();if(window.innerWidth>=920&&!isEasy()){$("bi").focus();$("bi").select()}}}
 function addG(){snap();var L="ABCDEFGH",id=L.split("").find(function(c){return!CO.gruppi.some(function(g){return g.id==c})});if(!id)return;
   var i=CO.gruppi.length,fs=Object.keys(FORME);CO.gruppi.push({id:id,nome:"Gruppo "+id,colore:PAL[i%PAL.length],forma:fs[i%fs.length]});save();all()}
 
@@ -682,7 +920,9 @@ function paths(){var i=fi(),k=i>=0?i:nextIdx(cur);if(k<=0)return"";var A=FS()[k-
   return o+h}
 function renderFg(){var dm=MODE=="dancer",o="",lock=fi()<0||!!playing||dm;if(PR.showP&&!playing)o+=paths();
   CO.ballerini.forEach(function(b){if(b.id!=sel)o+=pedina(b,cpos(b.id),false,lock,dm&&!!ME)});
-  if(sel&&bal(sel))o+=pedina(bal(sel),cpos(sel),true,lock,false);$("fgL").innerHTML=o}
+  if(sel&&bal(sel))o+=pedina(bal(sel),cpos(sel),true,lock,false);
+  var F0=edF();if(F0&&!dm&&!playing)nearPairs(F0).forEach(function(q){[q[0],q[1]].forEach(function(b){var a=T(F0.pos[b.id].x,F0.pos[b.id].y);o+='<circle class="near" cx="'+a[0]+'" cy="'+a[1]+'" r="'+R*1.45+'"/>'})});
+  $("fgL").innerHTML=o}
 
 /* ---------- barra dei conteggi ---------- */
 function tl(){var L=LEN(),W=L*CW+28,o="",F=FS(),S=CO.sezioni,i;
@@ -696,8 +936,8 @@ function tl(){var L=LEN(),W=L*CW+28,o="",F=FS(),S=CO.sezioni,i;
   svgT.setAttribute("width",W);svgT.setAttribute("viewBox","-14 0 "+W+" 120");svgT.innerHTML=o;ph()}
 function ph(){stepHi();var l=$("ph"),x=cur*CW;if(l){l.setAttribute("x1",x);l.setAttribute("x2",x)}
   var w=$("tlw");if(playing&&w&&(x<w.scrollLeft+20||x>w.scrollLeft+w.clientWidth-60))w.scrollLeft=x-60;
-  var s=secAt(cur);$("clk").textContent=Lab(cur).replace(", "," · ");$("csec").textContent=(s?s.nome+" · ":"")+mmss(cur);
-  var F=edF(),k=F?fi():nextIdx(cur),nt=F?F.nota:"";$("fnote").hidden=!nt;if(nt)$("fnote").innerHTML="<b>Formazione "+(k+1)+"</b> · "+esc(nt)}
+  var s=secAt(cur);if(isEasy()){$("clk").textContent=figClock();$("csec").textContent=mmss(cur);fstripHi()}else{$("clk").textContent=Lab(cur).replace(", "," · ");$("csec").textContent=(s?s.nome+" · ":"")+mmss(cur)}
+  var F=edF(),k=F?fi():nextIdx(cur),nt=F?F.nota:"";$("fnote").hidden=!nt;if(nt)$("fnote").innerHTML="<b>"+cap(FW())+" "+(k+1)+"</b> · "+esc(nt)}
 svgT.addEventListener("click",function(e){var g=e.target.closest("[data-f]");if(g)return go(FS()[+g.getAttribute("data-f")].c);
   g=e.target.closest("[data-s]");if(g)return go(CO.sezioni[+g.getAttribute("data-s")].da);
   var p=svgT.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var q=p.matrixTransform(svgT.getScreenCTM().inverse()),c=clamp(Math.round(q.x/CW*2)/2,0,LEN());
@@ -716,7 +956,7 @@ function decode(buf){return new Promise(function(res,rej){var O=window.OfflineAu
 function peaks(b){var n=Math.ceil(b.duration*100),out=new Float32Array(n),ch=[],mx=0;for(var i=0;i<b.numberOfChannels&&i<2;i++)ch.push(b.getChannelData(i));
   var w=Math.max(1,Math.floor(b.sampleRate/100));for(var k=0;k<n;k++){var m=0,a=k*w,e=Math.min(a+w,ch[0].length);for(var j=a;j<e;j+=3)for(var q=0;q<ch.length;q++){var v=ch[q][j];if(v<0)v=-v;if(v>m)m=v}out[k]=m;if(m>mx)mx=m}
   if(mx>0)for(k=0;k<n;k++)out[k]/=mx;return out}
-function loadMusic(blob,name,persist){pause(true);unloadMusic(true);MUS={name:name||"brano",dur:0,el:true,ready:false};
+function loadMusic(blob,name,persist){if(MUS)pause(true);unloadMusic(true);MUS={name:name||"brano",dur:0,el:true,ready:false,blob:blob};
   try{AUD=new Audio();AUD.preload="auto";AUD.src=URL.createObjectURL(blob);
     AUD.addEventListener("loadedmetadata",function(){if(MUS&&isFinite(AUD.duration)){MUS.dur=AUD.duration;mpanel();tl()}});
     AUD.addEventListener("error",function(){if(MUS)MUS.el=false})}catch(e){MUS.el=false}
@@ -735,8 +975,8 @@ function plWA(s,rate){if(!BUF||!ac())return;try{var src=AC.createBufferSource();
 function plTime(){if(WA&&AC&&AC.state=="running")return WA.s0+(AC.currentTime-WA.t0)*WA.rate;if(MUS&&MUS.el&&AUD&&!AUD.paused)return AUD.currentTime;return null}
 function plStop(){if(AUD)try{AUD.pause()}catch(e){}if(WA){try{WA.src.stop()}catch(e){}WA=null}}
 function mnote(h){$("mnote").hidden=!h;$("mnote").innerHTML=h||""}
-function mpanel(){var t=CO.musica.titolo,dm=MODE=="dancer";$("mrem").hidden=!MUS;$("mlbl").textContent=MUS?"Cambia brano":dm&&t?"♪ Carica «"+t+"»":"♪ Carica il brano";
-  if(dm&&!MUS){$("mtit").innerHTML=t?"La coreografia è montata su <b>"+esc(t)+"</b>. Caricalo dal tuo telefono per ballare con la musica; senza brano senti il metronomo.":"Nessun brano: l'animazione segue il metronomo.";return}
+function mpanel(){vpanel();mkpanel();var t=CO.musica.titolo,dm=MODE=="dancer";$("mrem").hidden=!MUS;$("mlbl").textContent=MUS?"Cambia brano":dm&&t?"♪ Carica «"+t+"»":"♪ Carica il brano";
+  if(dm&&!MUS){$("mlbl").textContent="♪ Carica il brano";$("mtit").innerHTML=(t?"Brano: <b>"+esc(t)+"</b>. ":"")+"La musica non è nel link: se l'insegnante ti ha mandato il <b>video</b>, lì la senti già. Se hai il file del brano (MP3), caricalo qui; altrimenti l'animazione segue il metronomo.";return}
   $("mtit").innerHTML=MUS?"♪ <b>"+esc(MUS.name)+"</b>"+(MUS.dur?" · "+mm(MUS.dur):"")+(MUS.ready?"":" · sto leggendo il brano…")
     +(MUS&&MUS.esempio?" · <span class=\"note\">musica originale creata dall'app, libera da diritti</span>":"")
     :t?"Questa coreografia è montata su <b>"+esc(t)+"</b>. Caricalo dal tuo dispositivo per sentirlo.":"Nessun brano caricato: l'animazione segue il metronomo."}
@@ -792,24 +1032,26 @@ function songNow(){var p=playing;return p?p.s+(nowP()-p.p)*p.rate:secOf(cur)}
 function beep(tp,acc){if(!AC||AC.state!="running"||tp<nowP()-.05)return;try{var t=AC.currentTime+Math.max(0,tp-nowP()),o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=acc==2?1760:acc==1?1175:880;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.55:.32,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.09)}catch(e){}}
 function endC(){var F=FS(),l=F[F.length-1].c;return MUS&&MUS.dur?Math.max(l,cOf(MUS.dur)):l}
-function play(){if(playing)return pause();var F=FS();
+function play(){if(VREC)return;if(playing)return pause();var F=FS();
+  if(isEasy()&&F.length<2&&MODE!="dancer"){tmsg("Per vedere il movimento servono almeno <b>2 figure</b>: tocca <b>+ Nuova figura</b>, sposta i ragazzi che cambiano posto, poi premi Play.");return}
   if(F.length<2&&!MUS){tmsg("Per vedere il movimento servono almeno <b>2 formazioni</b>. Nel riquadro <b>Formazione</b> tocca <b>+ Formazione dopo questa</b>, trascina i ragazzi nelle nuove posizioni, poi torna qui e premi Play. Oppure apri l'esempio qui sotto.");$("exrow").hidden=false;return}
   tmsg("");if(cur>=endC()-1e-6)cur=0;if(PR.cin)cur=Math.floor(cur);
   if(PR.met||PR.cin||(MUS&&!MUS.el))ac();
-  var rate=PR.speed,pre=PR.cin?4:0,s=secOf(cur-pre);
-  playing={s:s,p:nowP()+.1,rate:rate,c0:cur,prev:cur,next:Math.ceil(cur-pre-1e-6),aud:false,stopAt:null};
+  var ezm=isEasy()&&!!MUS,rate=PR.speed,pre=PR.cin&&!ezm?4:0,s=secOf(cur-pre);
+  playing={nomet:ezm,s:s,p:nowP()+.1,rate:rate,c0:cur,prev:cur,next:Math.ceil(cur-pre-1e-6),aud:false,stopAt:null};
   if(MUS&&MUS.dur){if(s>=0&&s<MUS.dur){playing.aud=true;playing.p=nowP();plStart(s,rate)}
     else if(MUS.el&&AUD&&AUD.paused){AUD.muted=true;try{var q=AUD.play();if(q&&q.then)q.then(function(){if(!playing||!playing.aud)AUD.pause();AUD.muted=false},function(){AUD.muted=false})}catch(e){AUD.muted=false}}}
   $("bpl").textContent="❚❚ Pausa";renderFg();requestAnimationFrame(tick);
   if(PR.met&&!MUS)setTimeout(function(){if(playing&&(!AC||AC.state!="running"))tmsg("L'animazione va, ma il metronomo non si sente. Se sei su iPhone controlla che il tasto laterale del silenzioso sia spento e alza il volume.")},900)}
 function pause(silent){var p=playing;if(!p)return;var c=cOf(songNow());playing=null;plStop();$("ci").hidden=true;$("bpl").textContent="▶ Play";
-  if(c<p.c0)c=p.c0;cur=p.stopAt!=null?p.stopAt:clamp(Math.round(c*2)/2,0,Math.max(endC(),0));FS().forEach(function(f){if(Math.abs(f.c-cur)<=.25)cur=f.c});if(!silent)refresh()}
+  if(p.mark){MK=null;cur=0;mkpanel();if(!silent)refresh();return}
+  if(c<p.c0)c=p.c0;cur=p.stopAt!=null?p.stopAt:clamp(Math.round(c*2)/2,0,Math.max(endC(),0));FS().forEach(function(f){if(Math.abs(f.c-cur)<=.25)cur=f.c});if(isEasy()&&MODE=="edit")cur=FS()[figAt(cur)].c;if(!silent)refresh()}
 function tick(){var p=playing;if(!p)return;var s=songNow();
   if(MUS&&MUS.dur){if(!p.aud&&s>=0&&s<MUS.dur){p.aud=true;plStart(s,p.rate)}
     else if(p.aud){var at=plTime();if(at!=null&&at>.05&&Math.abs(at-s)>.06){p.s=at;p.p=nowP();s=at}}}
-  var c=cOf(s),E=endC();
+  var c=cOf(s),E=endC();if(p.mark){markTick(p,s,c);return}
   for(var guard=0;guard<64;guard++){var b=p.next,tp=p.p+(secOf(b)-p.s)/p.rate;if(tp>=nowP()+.12||b>E)break;
-    if(b<p.c0)beep(tp,1);else if(PR.met)beep(tp,((b%8)+8)%8==0?2:0);p.next++}
+    if(b<p.c0)beep(tp,1);else if(PR.met&&!p.nomet)beep(tp,((b%8)+8)%8==0?2:0);p.next++}
   if(c<p.c0-1e-6){var n=Math.floor(c-(p.c0-4));$("ci").hidden=n<0||n>3;$("ci").textContent=5+n;$("clk").textContent="Pronti…";requestAnimationFrame(tick);return}
   $("ci").hidden=true;
   if(PR.stopF){var hit=null;FS().forEach(function(f){if(hit==null&&f.c>p.prev+1e-6&&f.c<=c+1e-6&&f.c>p.c0+1e-6)hit=f.c});if(hit!=null){p.stopAt=hit;pause();return}}
@@ -823,7 +1065,7 @@ function describe(x,y){var hw=P().w/2,d=P().d,s=step(),q=qOf(y);
   var k=Math.round(Math.abs(x)/s),lat=k==0?"Al centro (numero 0)":"Sul numero "+(k*2)+" "+(x>0?"destra":"sinistra")+" palco";
   return lat+", "+(y<d/3?"in avanti, vicino al proscenio":y<2*d/3?"a metà palco":"in fondo, verso il fondale")+", all'altezza della "+q+"ª quinta."}
 function readSel(){if(!sel||!bal(sel))return;var b=bal(sel),p=cpos(sel),i=fi(),t=b.ini+(b.nome?" ("+b.nome+")":"")+" · ";
-  if(p.mov){var k=nextIdx(cur);t+="In movimento verso la formazione "+(k+1)+". "}
+  if(p.mov){var k=nextIdx(cur);t+="In movimento verso la "+FW()+" "+(k+1)+". "}
   t+=describe(p.x,p.y);if(!p.fuori&&!p.mov)t+=" Guarda "+FT[snapF(p.f)]+", "+LIVT[p.liv]+".";
   if(i>0&&!playing){var a=FS()[i-1].pos[sel],z=FS()[i].pos[sel];if(a.fuori&&!z.fuori)t+=" Entra dalla "+qname(a.via)+".";else if(!a.fuori&&z.fuori)t+=" Esce dalla "+qname(z.via)+"."}
   $("rtxt").textContent=t}
@@ -843,7 +1085,11 @@ function sezPanel(){$("sezl").innerHTML=CO.sezioni.length?CO.sezioni.map(functio
 function gset(i,k,v){snap();CO.gruppi[i][k]=k=="nome"?(v.trim()||CO.gruppi[i].nome):v;save();renderFg();legend();company();selPanel()}
 function delG(i){snap();CO.gruppi.splice(i,1);save();all()}
 function pick(id){sel=id;all();if(window.innerWidth<920)$("selp").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function nearPairs(F){var L=CO.ballerini.filter(function(b){var p=F.pos[b.id];return p&&!p.fuori}),out=[];
+  for(var i=0;i<L.length;i++)for(var j=i+1;j<L.length;j++){var a=F.pos[L[i].id],b=F.pos[L[j].id];if(Math.hypot(a.x-b.x,a.y-b.y)<.8)out.push([L[i],L[j]])}return out}
 function fpanel(){var i=fi(),F=FS(),n=F.length,a=document.activeElement;
+  var np=i>=0?nearPairs(F[i]):[];$("fwarn").hidden=!np.length;if(np.length)$("fwarn").innerHTML="<b>Troppo vicini:</b> "+np.slice(0,4).map(function(q){return esc(q[0].ini)+" e "+esc(q[1].ini)}).join(", ")+(np.length>4?"…":"")+" sono a meno di 80 cm. Rischiano di urtarsi con le braccia.";
+  $("fcpw").hidden=i<0||n<2;if(i>=0)$("fcp").innerHTML='<option value="">Copia le posizioni da…</option>'+F.map(function(f,k){return k==i?"":'<option value="'+k+'">Formazione '+(k+1)+" · "+sh(f.c)+(f.nota?" · "+esc(f.nota.slice(0,30)):"")+'</option>'}).join("");
   $("fon").hidden=i<0;$("foff").hidden=i>=0;$("bdelf").hidden=i<=0;
   if(i>=0){var f=F[i];$("ftit").textContent="Formazione "+(i+1)+" di "+n;
     $("fo").disabled=$("ftp").disabled=i==0;if(a!=$("fo"))$("fo").value=Math.floor(f.c/8)+1;$("ftp").value=String(f.c%8);
@@ -868,14 +1114,14 @@ function selPanel(){var b=sel&&bal(sel);$("selp").hidden=!b;$("nosel").hidden=!!
   $("liv").innerHTML=LIV.map(function(l){return'<button class="'+(p.liv==l[0]?"on":"")+'"'+dis+' onclick="setL(\''+l[0]+'\')">'+l[1]+'</button>'}).join("");
   $("bfu").textContent=p.fuori?"Porta in scena":"Manda fuori scena";$("bfu").disabled=lock;
   var mv=i>0&&ep&&(function(){var a=FS()[i-1].pos[sel];return Math.hypot(a.x-ep.x,a.y-ep.y)>=.15||ep.curva})();
-  $("curvn").hidden=lock;$("curvn").textContent=i==0?"Percorso: qui siamo alla partenza (formazione 1). Il pallino giallo per curvare la strada compare dalla formazione 2 in poi.":
+  $("curvn").hidden=lock;$("curvn").textContent=i==0?"Percorso: qui siamo alla partenza ("+FW()+" 1). Il pallino giallo per curvare la strada compare dalla "+FW()+" 2 in poi.":
     !PR.showP?"Attiva «Percorsi» sotto la barra dei conteggi per vedere e curvare la strada.":
     mv?"Trascina il pallino giallo a metà della sua strada per curvarla.":"In questa formazione "+b.ini+" resta fermo: non c'è una strada da curvare.";
   $("bstr").hidden=lock||i<=0||!ep.curva}
 function setF(f){var p=pos(sel);if(!p)return;snap();p.f=f;save();renderFg();selPanel();readSel()}
 function setL(l){var p=pos(sel);if(!p)return;snap();p.liv=l;save();renderFg();selPanel();readSel()}
-function refresh(){renderFg();tl();fpanel();selPanel();if(sel)readSel();else hint(HINT);company()}
-function all(){renderStage();legend();sezPanel();mpanel();libPanel();sharePanel();whoPanel();refresh();dstepsPanel();$("ban").hidden=!CO.esempio;$("exrow").hidden=!!CO.esempio;var mia=null;try{mia=localStorage.getItem("dz-coreo-mia")}catch(e){}$("bback").hidden=!(CO.esempio&&mia);fill()}
+function refresh(){renderFg();tl();fpanel();epanel();fstripR();benchR();mkpanel();selPanel();if(sel)readSel();else hint(HINT,1);company()}
+function all(){document.body.classList.toggle("easy",isEasy());$("mz-e").classList.toggle("on",PR.easy!==false);$("mz-x").classList.toggle("on",PR.easy===false);$("wiz").hidden=!(isEasy()&&MODE=="edit"&&!CO.esempio&&!CO.ballerini.length);$("htit").textContent=CO.esempio?"Esempio · numero di musical":CO.titolo||"Senza titolo";renderStage();legend();sezPanel();mpanel();libPanel();sharePanel();whoPanel();refresh();dstepsPanel();$("ban").hidden=!CO.esempio;$("exrow").hidden=!!CO.esempio;var mia=null;try{mia=localStorage.getItem("dz-coreo-mia")}catch(e){}$("bback").hidden=!(CO.esempio&&mia);fill()}
 
 $("bi").addEventListener("focus",snap);$("bn").addEventListener("focus",snap);$("fnt").addEventListener("focus",snap);
 $("bi").addEventListener("input",function(){var b=bal(sel);if(!b)return;b.ini=this.value.trim().toUpperCase()||"?";save();renderFg();company();legend();readSel();$("stit").textContent="Ballerino "+b.ini});
@@ -922,14 +1168,15 @@ svg.addEventListener("pointerdown",function(e){if(playing)pause();if(MODE=="danc
   if(g){var id=g.getAttribute("data-id"),p=pos(id);sel=id;
     if(p){snap();drag={id:id,dx:c[0]-p.x,dy:c[1]-p.y,moved:false};svg.setPointerCapture(e.pointerId)}
     refresh();if(!p)hint(bal(id).ini+" qui è in movimento: per spostarlo vai su una formazione (tocca un numero sulla barra dei conteggi).");return}
-  sel=null;refresh();hint(describe(r1(c[0]),r1(c[1])))});
+  if(isEasy()&&sel&&pos(sel)){snap();var pp=pos(sel),hw=P().w/2,bb=bal(sel);pp.x=r1(clamp(c[0],-(hw+M-.45),hw+M-.45));pp.y=r1(clamp(c[1],.25,P().d-.25));pp.curva=null;setVia(pp);sel=null;save();refresh();toast(bb.ini+": "+low(describe(pp.x,pp.y)));return}
+  sel=null;refresh();hint(describe(r1(c[0]),r1(c[1])),1)});
 svg.addEventListener("pointermove",function(e){if(!drag)return;var c=sp(e),hw=P().w/2,d=P().d,i=fi();
   if(drag.h){var A=FS()[i-1].pos[drag.h],B=FS()[i].pos[drag.h];B.curva={x:r1(2*c[0]-(A.x+B.x)/2),y:r1(clamp(2*c[1]-(A.y+B.y)/2,-1,d+1))};drag.moved=true;renderFg();return}
   var p=pos(drag.id);p.x=r1(clamp(c[0]-drag.dx,-(hw+M-.45),hw+M-.45));p.y=r1(clamp(c[1]-drag.dy,.25,d-.25));drag.moved=true;setVia(p);renderFg();readSel()});
 function up(){if(!drag)return;if(!drag.moved)undoS.pop();drag=null;save();refresh()}
 svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 document.addEventListener("keydown",function(e){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==" "){e.preventDefault();play();return}
+  if(e.key==" "){e.preventDefault();if(playing&&playing.mark)markTap();else play();return}
   if(MODE=="dancer"){var v2={ArrowLeft:-1,ArrowRight:1}[e.key];if(v2){e.preventDefault();navF(v2)}return}
   if(e.key=="t"||e.key=="T"){tap();return}
   if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();undo();return}
@@ -952,10 +1199,11 @@ $("preset").addEventListener("change",function(){if(!this.value)return;snap();va
 
 (function(){var h="";for(var t=0;t<8;t+=.5)h+='<option value="'+t+'">'+(Math.floor(t)+1)+(t%1?" e":"")+'</option>';$("ftp").innerHTML=h;
   $("fd").innerHTML=DURS.map(function(d){return'<option value="'+d+'">'+d+(d==1?" tempo":" tempi")+'</option>'}).join("")})();
+try{if(/^test--/.test(location.hostname))$("vtest").hidden=false}catch(e){}
 load();setView(vista);all();
 if(/^#[zj]/.test(location.hash)){document.body.classList.add("dmode");unpack(location.hash.slice(1)).then(function(d){enterDancer(d,"shared")}).catch(function(){document.body.classList.remove("dmode");startMusic();hint("Il link sembra incompleto: chiedi all'insegnante di rimandartelo.")})}
 else startMusic();
-$("ctit").addEventListener("input",function(){if(CO.esempio)return;CO.titolo=this.value;save()});$("ctit").addEventListener("change",function(){libPanel();sharePanel()});
+$("ctit").addEventListener("input",function(){if(CO.esempio)return;CO.titolo=this.value;$("htit").textContent=this.value||"Senza titolo";save()});$("ctit").addEventListener("change",function(){libPanel();sharePanel()});
 $("bnew").addEventListener("click",newCO);$("bsave").addEventListener("click",saveFile);
 $("bdup").addEventListener("click",function(){var o=cl(CO),old=CO.id;o.id=newId();delete o.esempio;o.titolo=(CO.esempio?"Il mio musical":(CO.titolo||"Coreografia")+" (copia)");libPut();
   idbDo("readonly",function(st){return st.get("brano:"+old)}).then(function(v){if(v)return idbDo("readwrite",function(st){return st.put(v,"brano:"+o.id)})}).catch(function(){}).then(function(){openCO(o,"Copia creata: è tra «Le mie coreografie» e puoi modificarla.")})});
@@ -964,7 +1212,10 @@ $("ccopyc").addEventListener("click",function(){var t=$("ccopyt");copyText(t.val
 $("scopyc").addEventListener("click",function(){var t=$("scopyt");copyText(t.value,function(ok){if(!ok){t.focus();t.select()}$("scopyh").innerHTML=ok?"<b>Copiato.</b>":"Testo selezionato: premi Ctrl+C (o Cmd+C) per copiarlo."})});
 $("shini").addEventListener("change",function(){PR.shIni=this.checked;save();sharePanel()});
 $("bprev").addEventListener("click",function(){enterDancer(null,"preview")});$("blink").addEventListener("click",shareLink);$("bshf").addEventListener("click",shareFile);
-$("dexit").addEventListener("click",exitDancer);$("bprint").addEventListener("click",printScheda);
+$("dexit").addEventListener("click",exitDancer);$("bprc").addEventListener("click",printCoreo);
+$("bvid").addEventListener("click",vStart);$("bvstop").addEventListener("click",function(){if(VREC){VREC.stop=true;$("vtxt").textContent="Annullo…"}});
+$("vwho").addEventListener("change",vpanel);
+$("fcp").addEventListener("change",function(){var i=fi(),k=+this.value;if(i<0||this.value==="")return;snap();var F=FS(),A=F[k],Z=F[i];CO.ballerini.forEach(function(b){var a=A.pos[b.id],z=Z.pos[b.id];if(!a||!z)return;z.x=a.x;z.y=a.y;z.f=a.f;z.liv=a.liv;z.curva=null;setVia(z)});save();refresh();toast("Posizioni copiate dalla formazione "+(k+1)+".")});$("bprint").addEventListener("click",printScheda);
 $("dcopy").addEventListener("click",function(){var o=cl(CO);delete o.condivisa;o.id=newId();o.titolo=(o.titolo||"Coreografia")+" (copia)";MODE="edit";DKIND=null;ME=null;document.body.classList.remove("dmode");
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}var v=null;try{v=localStorage.getItem("dz-vista")}catch(e){}vista=DESC[v]?v:"pub";openCO(o,"Questa è una tua copia: puoi modificarla. La trovi in «Le mie coreografie».");setView(vista)});
 try{if(!localStorage.getItem("dz-guida")){$("guide").open=true;localStorage.setItem("dz-guida","1")}}catch(e){$("guide").open=true}
